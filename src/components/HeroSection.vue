@@ -58,11 +58,12 @@ function animate() {
 
 function onMouseMove(e) {
   const now = performance.now();
+  const rect = canvas.value.getBoundingClientRect();
   if (now - lastSpawn < 50 || flowers.length >= 100) return;
 
   const isTooClose = flowers.some(flower => {
-    const dx = flower.x - e.clientX;
-    const dy = flower.y - e.clientY;
+    const dx = flower.x - rect.left;
+    const dy = flower.y - rect.top;
     return Math.hypot(dx, dy) < 50;
   });
 
@@ -71,8 +72,8 @@ function onMouseMove(e) {
   lastSpawn = now;
 
   flowers.push({
-    x: e.clientX,
-    y: e.clientY,
+    x: e.clientX - rect.left,
+    y: e.clientY - rect.top,
     size: 0,
     maxSize: 25 + Math.random() * 100,
     rotation: Math.random() * 2 * Math.PI,
