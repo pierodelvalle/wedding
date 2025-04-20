@@ -11,7 +11,7 @@ import HelloWorld from './components/HelloWorld.vue'
     </div>
   </header>
 
-  <main>
+  <main class="text-red-500">
     hi
   </main>
 </template>
