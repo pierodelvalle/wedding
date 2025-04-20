@@ -17,6 +17,7 @@ let lastSpawn = 0;
 function resizeCanvas() {
   canvas.value.width = window.innerWidth;
   canvas.value.height = window.innerHeight;
+  flowers = [];
 }
 
 function drawFlower(flower) {
