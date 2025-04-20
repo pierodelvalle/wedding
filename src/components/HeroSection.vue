@@ -57,14 +57,12 @@ function animate() {
 
 function onMouseMove(e) {
   const now = performance.now();
-  if (now - lastSpawn < 50) return;
+  if (now - lastSpawn < 50 || flowers.length >= 100) return;
 
-  // Avoid spawning if another flower is too close
   const isTooClose = flowers.some(flower => {
     const dx = flower.x - e.clientX;
     const dy = flower.y - e.clientY;
-    const distance = Math.hypot(dx, dy);
-    return distance < 50; // adjust spacing here
+    return Math.hypot(dx, dy) < 50;
   });
 
   if (isTooClose) return;
@@ -75,12 +73,13 @@ function onMouseMove(e) {
     x: e.clientX,
     y: e.clientY,
     size: 0,
-    maxSize: 100 + Math.random() * 10,
+    maxSize: 25 + Math.random() * 100,
     rotation: Math.random() * 2 * Math.PI,
     opacity: 1,
     createdAt: now,
   });
 }
+
 
 onMounted(() => {
   ctx = canvas.value.getContext('2d');
