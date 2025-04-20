@@ -33,12 +33,25 @@ function drawFlower(flower) {
 
 function animate() {
   ctx.clearRect(0, 0, canvas.value.width, canvas.value.height);
+  const now = performance.now();
+
   flowers.forEach(f => {
-    if (f.size < f.maxSize) f.size += 0.5;
-    else f.opacity -= 0.02;
-    drawFlower(f);
+    const age = now - f.createdAt;
+
+    if (age < 1000) {
+      f.size = (f.maxSize * age) / 1000;
+      f.opacity = 1;
+    }
+
+    else if (age < 10000) {
+      f.opacity = 1 - (age - 9000) / 1000;
+    }
+
   });
-  flowers = flowers.filter(f => f.opacity > 0);
+
+  flowers = flowers.filter(f => now - f.createdAt < 10000);
+  flowers.forEach(drawFlower);
+
   animationFrame = requestAnimationFrame(animate);
 }
 
@@ -53,7 +66,8 @@ function onMouseMove(e) {
     size: 0,
     maxSize: 100 + Math.random() * 10,
     rotation: Math.random() * 2 * Math.PI,
-    opacity: 1
+    opacity: 1,
+    createdAt: now,
   });
 }
 
