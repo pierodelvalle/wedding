@@ -58,6 +58,17 @@ function animate() {
 function onMouseMove(e) {
   const now = performance.now();
   if (now - lastSpawn < 50) return;
+
+  // Avoid spawning if another flower is too close
+  const isTooClose = flowers.some(flower => {
+    const dx = flower.x - e.clientX;
+    const dy = flower.y - e.clientY;
+    const distance = Math.hypot(dx, dy);
+    return distance < 50; // adjust spacing here
+  });
+
+  if (isTooClose) return;
+
   lastSpawn = now;
 
   flowers.push({
