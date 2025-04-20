@@ -5,8 +5,16 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
 
-const flowerImage = new Image();
-flowerImage.src = 'https://placehold.co/100/pink/ffffff?text=Flower'; 
+const flowerSrc = [
+  'https://static.vecteezy.com/system/resources/thumbnails/014/033/597/small_2x/white-daisy-transparent-free-png.png',
+  'https://static.vecteezy.com/system/resources/previews/044/813/553/non_2x/calendula-flower-isolated-on-transparent-background-png.png'
+]
+
+const flowerArray = flowerSrc.map(flower => {
+  const img = new Image();
+  img.src = flower;
+  return img;
+});
 
 const canvas = ref(null);
 let ctx;
@@ -27,7 +35,7 @@ function drawFlower(flower) {
   ctx.globalAlpha = flower.opacity;
 
   const size = flower.size;
-  ctx.drawImage(flowerImage, -size / 2, -size / 2, size, size);
+  ctx.drawImage(flower.image, -size / 2, -size / 2, size, size);
 
   ctx.restore();
 }
@@ -58,6 +66,7 @@ function animate() {
 
 function onMouseMove(e) {
   const now = performance.now();
+  const flowerImage = flowerArray[Math.floor(Math.random()*flowerArray.length)]
   const rect = canvas.value.getBoundingClientRect();
   if (now - lastSpawn < 50 || flowers.length >= 100) return;
 
@@ -79,6 +88,7 @@ function onMouseMove(e) {
     rotation: Math.random() * 2 * Math.PI,
     opacity: 1,
     createdAt: now,
+    image: flowerImage,
   });
 }
 
