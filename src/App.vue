@@ -30,6 +30,11 @@ const attending = ref(null)
       <p>Saturday April 18th, 2026</p>
     </div>
   </main>
+  <div class="bg-rose text-scarlet">
+    <div class="max-w-7xl m-auto p-4">
+      <h2 class="font-sunday text-5xl">FAQ</h2>
+    </div>
+  </div>
   <div class="bg-scarlet text-rose">
     <div class="max-w-7xl m-auto p-4">
       <form>
