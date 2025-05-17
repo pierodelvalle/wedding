@@ -40,7 +40,7 @@ onMounted(() => {
   <HeroSection />
 
   <main class="bg-olive text-rose">
-    <div class="max-w-7xl m-auto p-4" id="next">
+    <div class="max-w-7xl m-auto py-12 px-4" id="next">
       <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight">{{ $t('details.whereHeading') }}</h2>
       <div>
         <p>Concordia Club</p>
@@ -52,12 +52,12 @@ onMounted(() => {
     </div>
   </main>
   <div class="bg-rose text-scarlet">
-    <div class="max-w-7xl m-auto p-4">
+    <div class="max-w-7xl m-auto py-12 px-4">
       <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight">FAQ</h2>
     </div>
   </div>
   <div class="bg-scarlet text-rose">
-    <div class="max-w-7xl m-auto p-4 lg:flex gap-8">
+    <div class="max-w-7xl m-auto py-12 px-4 lg:flex gap-8">
       <div class="flex-1">
         <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight">{{ $t('rsvp.heading') }}</h2>
       </div>
