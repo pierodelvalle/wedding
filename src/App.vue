@@ -18,22 +18,26 @@ const attending = ref(null)
 <template>
   <HeroSection />
 
-  <main class="max-w-xl m-auto">
+  <main class="max-w-xl m-auto" id="next">
+    <h2>Where</h2>
     <div>
       <p>Concordia Club</p>
       <p>429 Ottawa St S</p>  
       <p>Kitchener, Ontario</p>
     </div>
+    <h2>When</h2>
     <p>Saturday April 18th, 2026</p>
     <form class="p-5 bg-gray-100">
-      <label for="first_name">
-        First Name
-        <InputElement v-model="firstName" type="text" />
-      </label>
-      <label for="last_name">
-        Last Name
-        <InputElement v-model="lastName" type="text" />
-      </label>
+      <div class="flex gap-4">
+        <label for="first_name" class="w-full">
+          First Name
+          <InputElement v-model="firstName" type="text" />
+        </label>
+        <label for="last_name" class="w-full">
+          Last Name
+          <InputElement v-model="lastName" type="text" />
+        </label>
+      </div>
       <fieldset class="text-center">
         <legend class="text-lg font-bold">Will you be joining us?</legend>
         <label for="attending_yes">

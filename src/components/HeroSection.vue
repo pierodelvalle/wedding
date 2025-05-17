@@ -3,8 +3,8 @@
     <div class="absolute w-full h-full text-center z-20 flex flex-col items-center justify-center" style="pointer-events: none;">
       <div class="max-w-3xl">
         <h1>Nikki and Piero</h1>
-        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facilis eaque dolor consequuntur molestias quas! Libero id possimus expedita corrupti enim exercitationem ab quidem odio eligendi nisi, porro animi. Voluptate, eos.</p>
-        <a href="#">Button</a>
+        <p>...</p>
+        <a href="#next" style="pointer-events: auto;">Button</a>
       </div>
     </div>
     <canvas ref="canvas" class="w-full h-[100dvh] relative top-0 left-0 z-10 bg-green-100"></canvas>
