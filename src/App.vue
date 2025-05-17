@@ -2,7 +2,7 @@
 import InputElement from './components/InputElement.vue'
 import HeroSection from './components/HeroSection.vue'
 
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 
 const firstName = ref('')
 const lastName = ref('')
@@ -13,32 +13,53 @@ const mealOptions = ref([
   { id: 'vegan', name: 'Vegan' }
 ])
 const attending = ref(null)
+
+onMounted(() => {
+  let frame = 0;
+  function animateBoil() {
+    const turb = document.getElementById('turb');
+    // Update the seed once per second (assuming 60fps)
+    if (turb && frame % 60 === 0) {
+      turb.setAttribute('seed', frame);
+    }
+    frame++;
+    requestAnimationFrame(animateBoil);
+  }
+  animateBoil();
+});
 </script>
 
 <template>
+  <svg width="0" height="0" style="position: absolute;">
+    <filter id="boil">
+      <feTurbulence id="turb" baseFrequency="0.02" numOctaves="2" seed="2" result="turb"/>
+      <feDisplacementMap in2="turb" in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+  
   <HeroSection />
 
   <main class="bg-olive text-rose">
     <div class="max-w-7xl m-auto p-4" id="next">
-      <h2 class="font-sunday text-5xl lg:text-6xl mb-4 leading-tight">{{ $t('details.whereHeading') }}</h2>
+      <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight">{{ $t('details.whereHeading') }}</h2>
       <div>
         <p>Concordia Club</p>
         <p>429 Ottawa St S</p>
         <p>Kitchener, Ontario</p>
       </div>
-      <h2 class="font-sunday text-5xl lg:text-6xl mb-4 leading-tight">{{ $t('details.whenHeading') }}</h2>
+      <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight">{{ $t('details.whenHeading') }}</h2>
       <p>Saturday April 18th, 2026</p>
     </div>
   </main>
   <div class="bg-rose text-scarlet">
     <div class="max-w-7xl m-auto p-4">
-      <h2 class="font-sunday text-5xl lg:text-6xl mb-4 leading-tight">FAQ</h2>
+      <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight">FAQ</h2>
     </div>
   </div>
   <div class="bg-scarlet text-rose">
     <div class="max-w-7xl m-auto p-4 lg:flex gap-8">
       <div class="flex-1">
-        <h2 class="font-sunday text-5xl lg:text-6xl mb-4 leading-tight">{{ $t('rsvp.heading') }}</h2>
+        <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight">{{ $t('rsvp.heading') }}</h2>
       </div>
       <form class="flex-1">
         <div class="flex gap-4">

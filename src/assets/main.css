@@ -19,4 +19,8 @@ body {
   background: var(--color-rose);
 }
 
+.animate-boil {
+  filter: url(#boil);
+}
+
 @import "tailwindcss";
