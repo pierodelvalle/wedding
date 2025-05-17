@@ -19,6 +19,26 @@ body {
   background: var(--color-rose);
 }
 
+.filter-noise:after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  display: block;
+  height: 100%;
+  width: 100%;
+  background-image: url('./noisy-background.jpg');
+  inset: 0;
+  z-index: 20;
+  background-size: 400px;
+  mix-blend-mode: soft-light;
+}
+
+.bg-filter-noise {
+  background-image: url('./noisy-background.jpg');
+  background-size: 400px;
+  background-blend-mode: soft-light;
+}
+
 .animate-boil {
   filter: url(#boil);
 }

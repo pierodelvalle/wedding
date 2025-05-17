@@ -19,7 +19,7 @@ onMounted(() => {
   function animateBoil() {
     const turb = document.getElementById('turb');
     // Update the seed once per second (assuming 60fps)
-    if (turb && frame % 60 === 0) {
+    if (turb && frame % 30 === 0) {
       turb.setAttribute('seed', frame);
     }
     frame++;
@@ -39,7 +39,7 @@ onMounted(() => {
   
   <HeroSection />
 
-  <main class="bg-olive text-rose">
+  <main class="bg-filter-noise bg-olive text-rose">
     <div class="max-w-7xl m-auto py-12 px-4" id="next">
       <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight">{{ $t('details.whereHeading') }}</h2>
       <div>
@@ -56,7 +56,7 @@ onMounted(() => {
       <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight">FAQ</h2>
     </div>
   </div>
-  <div class="bg-scarlet text-rose">
+  <div class="bg-filter-noise bg-scarlet text-rose">
     <div class="max-w-7xl m-auto py-12 px-4 lg:flex gap-8">
       <div class="flex-1">
         <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight">{{ $t('rsvp.heading') }}</h2>

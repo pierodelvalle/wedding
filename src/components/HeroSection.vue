@@ -4,12 +4,14 @@
       <div class="max-w-3xl">
         <img class="m-auto h-96" src="https://cdn3d.iconscout.com/3d/premium/thumb/lovely-couple-10918415-8747238.png" alt=""/>
         <h1 
-          class="animate-boil font-sunday text-scarlet leading-tight text-6xl lg:text-7xl mb-8">
-          <span class="inline-block -translate-y-[5px]">
+          class="animate-boil font-sunday text-scarlet leading-tight text-6xl lg:text-7xl mb-8 flex justify-center">
+          <span class="inline-block">
             Nikki 
           </span>
-          &
-          <span class="inline-block translate-y-[5px]">
+          <span>
+            &
+          </span>
+          <span class="inline-block">
             Piero
           </span>
         </h1>
