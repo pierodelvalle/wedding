@@ -22,6 +22,7 @@ let ctx;
 let flowers = [];
 let animationFrame;
 let lastSpawn = 0;
+let touchSpawnInterval = null;
 
 function resizeCanvas() {
   canvas.value.width = window.innerWidth;
@@ -93,12 +94,45 @@ function onMouseMove(e) {
   });
 }
 
+function spawnRandomFlower() {
+  const now = performance.now();
+  if (flowers.length >= 100) return;
+  const rect = canvas.value.getBoundingClientRect();
+  const flowerImage = flowerArray[Math.floor(Math.random() * flowerArray.length)];
+  // Circle parameters
+  const centerX = rect.width / 2;
+  const centerY = rect.height / 2;
+  const radius = Math.min(rect.width, rect.height) * 0.35; // 35% of the smallest dimension
+  const angle = Math.random() * 2 * Math.PI;
+  const x = centerX + radius * Math.cos(angle);
+  const y = centerY + radius * Math.sin(angle);
+  flowers.push({
+    x,
+    y,
+    size: 0,
+    maxSize: 25 + Math.random() * 100,
+    rotation: Math.random() * 2 * Math.PI,
+    rotationSpeed: (Math.random() - 0.5) * 0.05,
+    opacity: 1,
+    createdAt: now,
+    image: flowerImage,
+  });
+}
+
+function isTouchDevice() {
+  return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+}
 
 onMounted(() => {
   ctx = canvas.value.getContext('2d');
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
   window.addEventListener('mousemove', onMouseMove);
+  if (isTouchDevice()) {
+    touchSpawnInterval = setInterval(() => {
+      spawnRandomFlower();
+    }, 750); 
+  }
   animate();
 });
 
@@ -106,5 +140,6 @@ onUnmounted(() => {
   cancelAnimationFrame(animationFrame);
   window.removeEventListener('resize', resizeCanvas);
   window.removeEventListener('mousemove', onMouseMove);
+  if (touchSpawnInterval) clearInterval(touchSpawnInterval);
 });
 </script>
