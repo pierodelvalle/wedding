@@ -5,18 +5,21 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
 
+// List flower image URLs
 const flowerSrc = [
   'https://static.vecteezy.com/system/resources/thumbnails/014/033/597/small_2x/white-daisy-transparent-free-png.png',
   'https://www.nativeblooms.com/wp-content/uploads/2023/01/rhoslyn-roses-3-768x768.png',
   'https://static.vecteezy.com/system/resources/previews/044/813/553/non_2x/calendula-flower-isolated-on-transparent-background-png.png'
 ]
 
+// Preload flower images
 const flowerArray = flowerSrc.map(flower => {
   const img = new Image();
   img.src = flower;
   return img;
 });
 
+// Canvas setup
 const canvas = ref(null);
 let ctx;
 let flowers = [];
@@ -24,6 +27,7 @@ let animationFrame;
 let lastSpawn = 0;
 let touchSpawnInterval = null;
 
+// Refresh canvas size on window resize
 function resizeCanvas() {
   canvas.value.width = window.innerWidth;
   canvas.value.height = window.innerHeight;
@@ -31,6 +35,7 @@ function resizeCanvas() {
   // flowers = [];
 }
 
+// Draw each flower
 function drawFlower(flower) {
   ctx.save();
   ctx.translate(flower.x, flower.y);
