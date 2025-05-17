@@ -20,24 +20,27 @@ const attending = ref(null)
 
   <main class="bg-olive text-rose">
     <div class="max-w-7xl m-auto p-4" id="next">
-      <h2 class="font-sunday text-5xl">Where</h2>
+      <h2 class="font-sunday text-5xl lg:text-6xl mb-4 leading-tight">{{ $t('details.whereHeading') }}</h2>
       <div>
         <p>Concordia Club</p>
         <p>429 Ottawa St S</p>
         <p>Kitchener, Ontario</p>
       </div>
-      <h2 class="font-sunday text-5xl">When</h2>
+      <h2 class="font-sunday text-5xl lg:text-6xl mb-4 leading-tight">{{ $t('details.whenHeading') }}</h2>
       <p>Saturday April 18th, 2026</p>
     </div>
   </main>
   <div class="bg-rose text-scarlet">
     <div class="max-w-7xl m-auto p-4">
-      <h2 class="font-sunday text-5xl">FAQ</h2>
+      <h2 class="font-sunday text-5xl lg:text-6xl mb-4 leading-tight">FAQ</h2>
     </div>
   </div>
   <div class="bg-scarlet text-rose">
-    <div class="max-w-7xl m-auto p-4">
-      <form>
+    <div class="max-w-7xl m-auto p-4 lg:flex gap-8">
+      <div class="flex-1">
+        <h2 class="font-sunday text-5xl lg:text-6xl mb-4 leading-tight">{{ $t('rsvp.heading') }}</h2>
+      </div>
+      <form class="flex-1">
         <div class="flex gap-4">
           <label for="first_name" class="w-full">
             First Name
