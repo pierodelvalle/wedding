@@ -18,51 +18,57 @@ const attending = ref(null)
 <template>
   <HeroSection />
 
-  <main class="max-w-xl m-auto" id="next">
-    <h2>Where</h2>
-    <div>
-      <p>Concordia Club</p>
-      <p>429 Ottawa St S</p>  
-      <p>Kitchener, Ontario</p>
-    </div>
-    <h2>When</h2>
-    <p>Saturday April 18th, 2026</p>
-    <form class="p-5 bg-gray-100">
-      <div class="flex gap-4">
-        <label for="first_name" class="w-full">
-          First Name
-          <InputElement v-model="firstName" type="text" />
-        </label>
-        <label for="last_name" class="w-full">
-          Last Name
-          <InputElement v-model="lastName" type="text" />
-        </label>
+  <main class="bg-olive text-rose">
+    <div class="max-w-7xl m-auto" id="next">
+      <h2>Where</h2>
+      <div>
+        <p>Concordia Club</p>
+        <p>429 Ottawa St S</p>
+        <p>Kitchener, Ontario</p>
       </div>
-      <fieldset class="text-center">
-        <legend class="text-lg font-bold">Will you be joining us?</legend>
-        <label for="attending_yes">
-          <input v-model="attending" type="radio" id="attending_yes" value="yes" name="attending"/>
-          Yes
-        </label>
-        <label for="attending_no">
-          <input v-model="attending" type="radio" id="attending_no" value="no" name="attending"/>
-          No
-        </label>
-      </fieldset>
-      <template v-if="attending === 'yes'">
-        <fieldset>
-          <legend>Meal Selection</legend>
-          <template 
-            v-for="meal in mealOptions" 
-            :key="meal.id">
-            <label :for="meal.id" >
-              <input v-model="mealSelection" type="radio" :id="meal.id" :value="meal.name"/>
-              {{ meal.name }}
-            </label>
-          </template>
-        </fieldset>
-      </template>
-      <button type="submit" class="px-6 py-4 bg-emerald-100 w-full cursor-pointer">Submit</button>
-    </form>
+      <h2>When</h2>
+      <p>Saturday April 18th, 2026</p>
+    </div>
   </main>
+  <div class="bg-scarlet text-rose">
+    <div class="max-w-7xl m-auto">
+      <form>
+        <div class="flex gap-4">
+          <label for="first_name" class="w-full">
+            First Name
+            <InputElement v-model="firstName" type="text" />
+          </label>
+          <label for="last_name" class="w-full">
+            Last Name
+            <InputElement v-model="lastName" type="text" />
+          </label>
+        </div>
+        <fieldset class="text-center">
+          <legend class="text-lg font-bold">Will you be joining us?</legend>
+          <label for="attending_yes">
+            <input v-model="attending" type="radio" id="attending_yes" value="yes" name="attending"/>
+            Yes
+          </label>
+          <label for="attending_no">
+            <input v-model="attending" type="radio" id="attending_no" value="no" name="attending"/>
+            No
+          </label>
+        </fieldset>
+        <template v-if="attending === 'yes'">
+          <fieldset>
+            <legend>Meal Selection</legend>
+            <template
+              v-for="meal in mealOptions"
+              :key="meal.id">
+              <label :for="meal.id" >
+                <input v-model="mealSelection" type="radio" :id="meal.id" :value="meal.name"/>
+                {{ meal.name }}
+              </label>
+            </template>
+          </fieldset>
+        </template>
+        <button type="submit" class="px-6 py-4 bg-taupe w-full cursor-pointer">Submit</button>
+      </form>
+    </div>
+  </div>
 </template>

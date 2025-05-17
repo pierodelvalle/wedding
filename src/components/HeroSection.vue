@@ -2,12 +2,16 @@
   <div class="relative w-full h-full">
     <div class="absolute w-full h-full text-center z-20 flex flex-col items-center justify-center" style="pointer-events: none;">
       <div class="max-w-3xl">
-        <h1>Nikki and Piero</h1>
-        <p>...</p>
-        <a href="#next" style="pointer-events: auto;">Button</a>
+        <h1 class="font-sunday text-scarlet leading-snug text-6xl">Nikki & Piero</h1>
+        <a 
+          href="#next" 
+          class="inline-block bg-scarlet text-white rounded px-6 py-2"
+          style="pointer-events: auto;">
+          See event details
+        </a>
       </div>
     </div>
-    <canvas ref="canvas" class="w-full h-[100dvh] relative top-0 left-0 z-10 bg-green-100"></canvas>
+    <canvas ref="canvas" class="w-full h-[100dvh] relative top-0 left-0 z-10 bg-rose"></canvas>
   </div>
 </template>
 
