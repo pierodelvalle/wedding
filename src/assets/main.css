@@ -19,9 +19,13 @@ body {
   background: var(--color-rose);
 }
 
+.filter-noise {
+  position: relative;
+}
+
 .filter-noise:after {
   content: "";
-  position: fixed;
+  position: absolute;
   pointer-events: none;
   display: block;
   height: 100%;
@@ -29,13 +33,13 @@ body {
   background-image: url('./noisy-background.jpg');
   inset: 0;
   z-index: 20;
-  background-size: 400px;
+  background-size: 300px;
   mix-blend-mode: soft-light;
 }
 
 .bg-filter-noise {
   background-image: url('./noisy-background.jpg');
-  background-size: 400px;
+  background-size: 300px;
   background-blend-mode: soft-light;
 }
 
