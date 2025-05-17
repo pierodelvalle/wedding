@@ -16,13 +16,15 @@ const attending = ref(null)
 </script>
 
 <template>
-  <header class="text-center">
-    <h1>You're invited to Nikki and Piero's wedding!</h1>
-  </header>
-
   <HeroSection />
 
   <main class="max-w-xl m-auto">
+    <div>
+      <p>Concordia Club</p>
+      <p>429 Ottawa St S</p>  
+      <p>Kitchener, Ontario</p>
+    </div>
+    <p>Saturday April 18th, 2026</p>
     <form class="p-5 bg-gray-100">
       <label for="first_name">
         First Name
