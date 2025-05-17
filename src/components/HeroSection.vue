@@ -27,7 +27,8 @@ let touchSpawnInterval = null;
 function resizeCanvas() {
   canvas.value.width = window.innerWidth;
   canvas.value.height = window.innerHeight;
-  flowers = [];
+  // Clear canvas. Leaving this commented will prevent flowers from de-spawning on touch devices.
+  // flowers = [];
 }
 
 function drawFlower(flower) {
