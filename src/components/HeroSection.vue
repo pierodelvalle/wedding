@@ -7,6 +7,7 @@ import { ref, onMounted, onUnmounted } from 'vue';
 
 const flowerSrc = [
   'https://static.vecteezy.com/system/resources/thumbnails/014/033/597/small_2x/white-daisy-transparent-free-png.png',
+  'https://www.nativeblooms.com/wp-content/uploads/2023/01/rhoslyn-roses-3-768x768.png',
   'https://static.vecteezy.com/system/resources/previews/044/813/553/non_2x/calendula-flower-isolated-on-transparent-background-png.png'
 ]
 
@@ -50,12 +51,11 @@ function animate() {
     if (age < 1000) {
       f.size = (f.maxSize * age) / 1000;
       f.opacity = 1;
+      f.rotation += f.rotationSpeed; // rotate only during first second
     }
-
     else if (age < 10000) {
       f.opacity = 1 - (age - 9000) / 1000;
     }
-
   });
 
   flowers = flowers.filter(f => now - f.createdAt < 10000);
@@ -86,6 +86,7 @@ function onMouseMove(e) {
     size: 0,
     maxSize: 25 + Math.random() * 100,
     rotation: Math.random() * 2 * Math.PI,
+    rotationSpeed: (Math.random() - 0.5) * 0.05, // add random rotation speed
     opacity: 1,
     createdAt: now,
     image: flowerImage,
