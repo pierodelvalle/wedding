@@ -2,6 +2,7 @@
   <div class="relative w-full h-full">
     <div class="absolute w-full h-full text-center z-20 flex flex-col items-center justify-center" style="pointer-events: none;">
       <div class="max-w-3xl">
+        <img src="https://cdn3d.iconscout.com/3d/premium/thumb/lovely-couple-10918415-8747238.png" alt=""/>
         <h1 class="font-sunday text-scarlet leading-snug text-6xl">Nikki & Piero</h1>
         <a 
           href="#next" 

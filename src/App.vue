@@ -19,19 +19,19 @@ const attending = ref(null)
   <HeroSection />
 
   <main class="bg-olive text-rose">
-    <div class="max-w-7xl m-auto" id="next">
-      <h2>Where</h2>
+    <div class="max-w-7xl m-auto p-4" id="next">
+      <h2 class="font-sunday text-5xl">Where</h2>
       <div>
         <p>Concordia Club</p>
         <p>429 Ottawa St S</p>
         <p>Kitchener, Ontario</p>
       </div>
-      <h2>When</h2>
+      <h2 class="font-sunday text-5xl">When</h2>
       <p>Saturday April 18th, 2026</p>
     </div>
   </main>
   <div class="bg-scarlet text-rose">
-    <div class="max-w-7xl m-auto">
+    <div class="max-w-7xl m-auto p-4">
       <form>
         <div class="flex gap-4">
           <label for="first_name" class="w-full">
