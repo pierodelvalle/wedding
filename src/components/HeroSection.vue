@@ -56,7 +56,8 @@ function animate() {
     const age = now - f.createdAt;
 
     if (age < 1000) {
-      f.size = (f.maxSize * age) / 1000;
+      const t = age / 1000;
+      f.size = f.maxSize * (1 - (1 - t) * (1 - t));
       f.opacity = 1;
       f.rotation += f.rotationSpeed; // rotate only during first second
     }
