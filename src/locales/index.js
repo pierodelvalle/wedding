@@ -1,5 +1,5 @@
-import es from './en'
-import en from './es'
+import es from './es'
+import en from './en'
 
 export default {
   locale: 'en',
