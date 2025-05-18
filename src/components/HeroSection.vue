@@ -79,7 +79,6 @@ function animate() {
 
   flowers.forEach(f => {
     const age = now - f.createdAt;
-
     if (age < 750) {
       const t = age / 750;
       const overshoot = 1.70158;
@@ -88,9 +87,12 @@ function animate() {
       f.size = f.maxSize * bounce;
       f.opacity = 1;
       f.rotation += f.rotationSpeed;
-    }
-    else if (age < 10000) {
-      f.opacity = 1 - (age - 9000) / 1000;
+    } else {
+      if (age < 9000) {
+        f.opacity = 1;
+      } else if (age < 10000) {
+        f.opacity = 1 - (age - 9000) / 1000;
+      }
     }
   });
 
@@ -100,49 +102,10 @@ function animate() {
   animationFrame = requestAnimationFrame(animate);
 }
 
-function onMouseMove(e) {
+function createFlower({ x, y }) {
   const now = performance.now();
-  const flowerImage = flowerArray[Math.floor(Math.random()*flowerArray.length)]
-  const rect = canvas.value.getBoundingClientRect();
-  if (now - lastSpawn < 50 || flowers.length >= 100) return;
-
-  const spawnX = e.clientX - rect.left;
-  const spawnY = e.clientY - rect.top;
-  const isTooClose = flowers.some(flower => {
-    const dx = flower.x - spawnX;
-    const dy = flower.y - spawnY;
-    return Math.hypot(dx, dy) < 50; // 50px minimum distance
-  });
-  if (isTooClose) return;
-
-  lastSpawn = now;
-
-  flowers.push({
-    x: spawnX,
-    y: spawnY,
-    size: 0,
-    maxSize: 25 + Math.random() * 100,
-    rotation: Math.random() * 2 * Math.PI,
-    rotationSpeed: (Math.random() - 0.5) * 0.05, // add random rotation speed
-    opacity: 1,
-    createdAt: now,
-    image: flowerImage,
-  });
-}
-
-function spawnRandomFlower() {
-  const now = performance.now();
-  if (flowers.length >= 100) return;
-  const rect = canvas.value.getBoundingClientRect();
-  const flowerImage = flowerArray[Math.floor(Math.random() * flowerArray.length)];
-  // Circle parameters
-  const centerX = rect.width / 2;
-  const centerY = rect.height / 2;
-  const radius = Math.min(rect.width, rect.height) * 0.35; // 35% of the smallest dimension
-  const angle = Math.random() * 2 * Math.PI;
-  const x = centerX + radius * Math.cos(angle);
-  const y = centerY + radius * Math.sin(angle);
-  flowers.push({
+  const image = flowerArray[Math.floor(Math.random() * flowerArray.length)];
+  return {
     x,
     y,
     size: 0,
@@ -151,8 +114,54 @@ function spawnRandomFlower() {
     rotationSpeed: (Math.random() - 0.5) * 0.05,
     opacity: 1,
     createdAt: now,
-    image: flowerImage,
+    image,
+  };
+}
+
+function getCanvasCircleParams() {
+  const rect = canvas.value.getBoundingClientRect();
+  const centerX = rect.width / 2;
+  const centerY = rect.height / 2;
+  const radius = Math.min(rect.width, rect.height) * 0.35;
+  return { rect, centerX, centerY, radius };
+}
+
+function spawnRandomFlower() {
+  if (flowers.length >= 100) return;
+  const { centerX, centerY, radius } = getCanvasCircleParams();
+  const angle = Math.random() * 2 * Math.PI;
+  const x = centerX + radius * Math.cos(angle);
+  const y = centerY + radius * Math.sin(angle);
+  flowers.push(createFlower({ x, y }));
+}
+
+function spawnFlowerCrown() {
+  const { centerX, centerY, radius } = getCanvasCircleParams();
+  for (let i = 0; i < 20; i++) {
+    const angle = (i / 20) * 2 * Math.PI;
+    const x = centerX + radius * Math.cos(angle);
+    const y = centerY + radius * Math.sin(angle);
+    flowers.push(createFlower({ x, y }));
+  }
+}
+
+function onMouseMove(e) {
+  const now = performance.now();
+  const rect = canvas.value.getBoundingClientRect();
+  if (now - lastSpawn < 50 || flowers.length >= 100) return;
+
+  const spawnX = e.clientX - rect.left;
+  const spawnY = e.clientY - rect.top;
+  const isTooClose = flowers.some(flower => {
+    const dx = flower.x - spawnX;
+    const dy = flower.y - spawnY;
+    return Math.hypot(dx, dy) < 50;
   });
+  if (isTooClose) return;
+
+  lastSpawn = now;
+
+  flowers.push(createFlower({ x: spawnX, y: spawnY }));
 }
 
 function isTouchDevice() {
@@ -165,9 +174,10 @@ onMounted(() => {
   window.addEventListener('resize', resizeCanvas);
   window.addEventListener('mousemove', onMouseMove);
   if (isTouchDevice()) {
+    spawnFlowerCrown();
     touchSpawnInterval = setInterval(() => {
       spawnRandomFlower();
-    }, 750); 
+    }, 500); 
   }
   animate();
 });
