@@ -106,19 +106,20 @@ function onMouseMove(e) {
   const rect = canvas.value.getBoundingClientRect();
   if (now - lastSpawn < 50 || flowers.length >= 100) return;
 
+  const spawnX = e.clientX - rect.left;
+  const spawnY = e.clientY - rect.top;
   const isTooClose = flowers.some(flower => {
-    const dx = flower.x - rect.left;
-    const dy = flower.y - rect.top;
-    return Math.hypot(dx, dy) < 50;
+    const dx = flower.x - spawnX;
+    const dy = flower.y - spawnY;
+    return Math.hypot(dx, dy) < 50; // 50px minimum distance
   });
-
   if (isTooClose) return;
 
   lastSpawn = now;
 
   flowers.push({
-    x: e.clientX - rect.left,
-    y: e.clientY - rect.top,
+    x: spawnX,
+    y: spawnY,
     size: 0,
     maxSize: 25 + Math.random() * 100,
     rotation: Math.random() * 2 * Math.PI,
