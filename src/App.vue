@@ -1,6 +1,7 @@
 <script setup>
 import InputElement from './components/InputElement.vue'
 import HeroSection from './components/HeroSection.vue'
+import LanguageSwitch from './components/LanguageSwitch.vue'
 
 import { ref, onMounted } from 'vue'
 
@@ -36,6 +37,8 @@ onMounted(() => {
       <feDisplacementMap in2="turb" in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
   </svg>
+
+  <LanguageSwitch />
   
   <HeroSection />
 
