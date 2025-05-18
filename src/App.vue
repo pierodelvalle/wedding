@@ -33,13 +33,13 @@ onMounted(() => {
   <svg width="0" height="0" style="position: absolute;">
     <filter id="boil">
       <feTurbulence id="turb" baseFrequency="0.02" numOctaves="2" seed="2" result="turb"/>
-      <feDisplacementMap in2="turb" in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+      <feDisplacementMap in2="turb" in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
   </svg>
   
   <HeroSection />
 
-  <main class="bg-filter-noise bg-olive text-rose">
+  <main class="filter-noise bg-olive text-rose">
     <div class="max-w-7xl m-auto py-12 px-4" id="next">
       <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight">{{ $t('details.whereHeading') }}</h2>
       <div>
@@ -56,7 +56,7 @@ onMounted(() => {
       <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight">FAQ</h2>
     </div>
   </div>
-  <div class="bg-filter-noise bg-scarlet text-rose">
+  <div class="filter-noise bg-scarlet text-rose">
     <div class="max-w-7xl m-auto py-12 px-4 lg:flex gap-8">
       <div class="flex-1">
         <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight">{{ $t('rsvp.heading') }}</h2>
