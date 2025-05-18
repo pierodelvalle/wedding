@@ -80,11 +80,14 @@ function animate() {
   flowers.forEach(f => {
     const age = now - f.createdAt;
 
-    if (age < 1000) {
-      const t = age / 1000;
-      f.size = f.maxSize * (1 - (1 - t) * (1 - t));
+    if (age < 750) {
+      const t = age / 750;
+      const overshoot = 1.70158;
+      const overshootPlus = overshoot + 1;
+      const bounce = 1 + overshootPlus * Math.pow(t - 1, 3) + overshoot * Math.pow(t - 1, 2);
+      f.size = f.maxSize * bounce;
       f.opacity = 1;
-      f.rotation += f.rotationSpeed; // rotate only during first second
+      f.rotation += f.rotationSpeed;
     }
     else if (age < 10000) {
       f.opacity = 1 - (age - 9000) / 1000;
