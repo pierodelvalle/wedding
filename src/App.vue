@@ -9,9 +9,9 @@ const firstName = ref('')
 const lastName = ref('')
 const mealSelection = ref('')
 const mealOptions = ref([
-  { id: 'chicken', name: 'Chicken' },
-  { id: 'fish', name: 'Fish' },
-  { id: 'vegan', name: 'Vegan' }
+  { id: 'weiner-schnitzel', name: 'Weiner Schnitzel' },
+  { id: 'chicken-breast', name: 'Chicken Breast with White Wine and Mushroom Sauce' },
+  { id: 'vegan', name: 'Vegan Option' }
 ])
 const attending = ref(null)
 
@@ -44,14 +44,14 @@ onMounted(() => {
 
   <main class="filter-noise bg-olive text-rose">
     <div class="max-w-7xl m-auto py-12 px-4" id="next">
-      <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight">{{ $t('details.whereHeading') }}</h2>
-      <div>
+      <h2 class="animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight">{{ $t('details.whereHeading') }}</h2>
+      <div class="text-2xl font-light">
         <p>Concordia Club</p>
         <p>429 Ottawa St S</p>
         <p>Kitchener, Ontario</p>
       </div>
-      <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight">{{ $t('details.whenHeading') }}</h2>
-      <p>Saturday April 18th, 2026</p>
+      <h2 class="animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight">{{ $t('details.whenHeading') }}</h2>
+      <p class="text-2xl font-light">Saturday April 18th, 2026</p>
     </div>
   </main>
   <div class="bg-rose text-scarlet">
@@ -63,8 +63,9 @@ onMounted(() => {
     <div class="max-w-7xl m-auto py-12 px-4 lg:flex gap-8">
       <div class="flex-1">
         <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight">{{ $t('rsvp.heading') }}</h2>
+        <p>Call us at 548 994 3848. Not on wedding day tho.</p>
       </div>
-      <form class="flex-1">
+      <form class="flex-1 text-lg lg:text-xl">
         <div class="flex gap-4">
           <label for="first_name" class="w-full">
             First Name
@@ -76,7 +77,7 @@ onMounted(() => {
           </label>
         </div>
         <fieldset class="text-center">
-          <legend class="text-lg font-bold">Will you be joining us?</legend>
+          <legend class="text-lg font-light">Will you be joining us?</legend>
           <label for="attending_yes">
             <input v-model="attending" type="radio" id="attending_yes" value="yes" name="attending"/>
             Yes
@@ -88,11 +89,14 @@ onMounted(() => {
         </fieldset>
         <template v-if="attending === 'yes'">
           <fieldset>
-            <legend>Meal Selection</legend>
+            <legend>
+              <div class="font-regular">Meal Selection</div>
+              <div class="font-light italic">Includes a side of Roasted Garlic & Chive Mashed Potatoes with Red Cabbage</div>
+            </legend>
             <template
               v-for="meal in mealOptions"
               :key="meal.id">
-              <label :for="meal.id" >
+              <label :for="meal.id" class="block">
                 <input v-model="mealSelection" type="radio" :id="meal.id" :value="meal.name"/>
                 {{ meal.name }}
               </label>
