@@ -42,15 +42,15 @@ onMounted(() => {
   
   <HeroSection />
 
-  <main>
+  <main class="bg-raspberry text-white">
     <div class="max-w-7xl m-auto py-12 px-4" id="next">
-      <h2 class="animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight text-lilac">{{ $t('details.whereHeading') }}</h2>
+      <h2 class="animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight">{{ $t('details.whereHeading') }}</h2>
       <div class="text-lg font-light">
         <p>Concordia Club</p>
         <p>429 Ottawa St S</p>
         <p>Kitchener, Ontario</p>
       </div>
-      <h2 class="animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight text-lilac">{{ $t('details.whenHeading') }}</h2>
+      <h2 class="animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight">{{ $t('details.whenHeading') }}</h2>
       <p class="text-lg font-light">Saturday April 18th, 2026</p>
     </div>
   </main>
@@ -59,7 +59,7 @@ onMounted(() => {
       <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight text-raspberry">FAQ</h2>
     </div>
   </div>
-  <div>
+  <div class="">
     <div class="max-w-7xl m-auto py-12 px-4 lg:flex gap-8">
       <div class="flex-1">
         <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight text-melon">{{ $t('rsvp.heading') }}</h2>
@@ -68,16 +68,16 @@ onMounted(() => {
       <form class="flex-1">
         <div class="flex gap-4">
           <label for="first_name" class="w-full">
-            First Name
+            <span class="font-medium">First Name</span>
             <InputElement v-model="firstName" type="text" />
           </label>
           <label for="last_name" class="w-full">
-            Last Name
+            <span class="font-medium">Last Name</span>
             <InputElement v-model="lastName" type="text" />
           </label>
         </div>
         <fieldset class="text-center">
-          <legend class="text-lg font-light">Will you be joining us?</legend>
+          <legend class="font-medium">Will you be joining us?</legend>
           <label for="attending_yes">
             <input v-model="attending" type="radio" id="attending_yes" value="yes" name="attending"/>
             Yes
@@ -90,7 +90,7 @@ onMounted(() => {
         <template v-if="attending === 'yes'">
           <fieldset>
             <legend>
-              <div class="font-regular">Meal Selection</div>
+              <div class="font-medium">Meal Selection</div>
               <div class="font-light italic">Includes a side of Roasted Garlic & Chive Mashed Potatoes with Red Cabbage</div>
             </legend>
             <template

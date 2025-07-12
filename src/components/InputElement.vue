@@ -3,7 +3,7 @@
     :is="isTextarea ? 'textarea' : 'input'"
     :type="isTextarea ? null : type"
     :value="modelValue"
-    class="block w-full px-3 py-2 border-gray-300 border bg-white"
+    class="block w-full px-3 py-2 border-melon border focus:outline focus:outline-raspberry focu"
     :class="{ 'h-32 resize-none' : type === 'textarea' }"
     @input="$emit('update:modelValue', $event.target.value)"
   />
