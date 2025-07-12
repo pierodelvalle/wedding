@@ -4,7 +4,7 @@
       <div class="max-w-3xl">
         <img class="m-auto h-96" src="https://cdn3d.iconscout.com/3d/premium/thumb/lovely-couple-10918415-8747238.png" alt=""/>
         <h1 
-          class="animate-boil font-sunday text-scarlet leading-tight text-6xl lg:text-7xl mb-8 flex items-center justify-center">
+          class="animate-boil font-sunday text-raspberry leading-tight text-6xl lg:text-7xl mb-8 flex items-center justify-center">
           <span class="inline-block">
             Nikki 
           </span>
@@ -17,7 +17,7 @@
         </h1>
         <a 
           href="#next" 
-          class="inline-block bg-scarlet text-white rounded px-6 py-2"
+          class="inline-block bg-slate text-white rounded px-6 py-2"
           style="pointer-events: auto;">
           {{ $t('mainButton') }}
         </a>

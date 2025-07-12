@@ -9,15 +9,17 @@
   --font-sunday: "Sunday", sans-serif;
   --font-sans: "Avenir", sans-serif;
 
-  --color-backdrop: #fff1e2;
-  --color-olive: #6f723f;
-  --color-scarlet: #d34d52;
-  --color-blossom: #e0a2a8;
-  --color-taupe: #4e4232;
+  --color-cream: #FDF6EE;
+  --color-slate: #013330;
+  --color-lilac: #B37EB1;
+  --color-raspberry: #E06F92;
+  --color-melon: #E58A7E;
+  --color-goldenrod: #F3BD69;
 }
 
 body {
-  background: var(--color-rose);
+  background: var(--color-cream);
+  color: var(--color-slate)
 }
 
 .filter-noise {

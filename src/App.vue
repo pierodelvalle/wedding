@@ -42,27 +42,27 @@ onMounted(() => {
   
   <HeroSection />
 
-  <main class="filter-noise bg-olive text-backdrop">
+  <main>
     <div class="max-w-7xl m-auto py-12 px-4" id="next">
-      <h2 class="animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight">{{ $t('details.whereHeading') }}</h2>
+      <h2 class="animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight text-lilac">{{ $t('details.whereHeading') }}</h2>
       <div class="text-lg font-light">
         <p>Concordia Club</p>
         <p>429 Ottawa St S</p>
         <p>Kitchener, Ontario</p>
       </div>
-      <h2 class="animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight">{{ $t('details.whenHeading') }}</h2>
+      <h2 class="animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight text-lilac">{{ $t('details.whenHeading') }}</h2>
       <p class="text-lg font-light">Saturday April 18th, 2026</p>
     </div>
   </main>
-  <div class="bg-backdrop text-scarlet">
+  <div>
     <div class="max-w-7xl m-auto py-12 px-4">
-      <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight">FAQ</h2>
+      <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight text-raspberry">FAQ</h2>
     </div>
   </div>
-  <div class="filter-noise bg-scarlet text-backdrop">
+  <div>
     <div class="max-w-7xl m-auto py-12 px-4 lg:flex gap-8">
       <div class="flex-1">
-        <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight">{{ $t('rsvp.heading') }}</h2>
+        <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight text-melon">{{ $t('rsvp.heading') }}</h2>
         <p>Call us at 548 994 3848. Not on wedding day tho.</p>
       </div>
       <form class="flex-1">
@@ -103,7 +103,7 @@ onMounted(() => {
             </template>
           </fieldset>
         </template>
-        <button type="submit" class="px-6 py-4 bg-taupe w-full cursor-pointer">Submit</button>
+        <button type="submit" class="px-6 py-4 bg-goldenrod w-full cursor-pointer">Submit</button>
       </form>
     </div>
   </div>
