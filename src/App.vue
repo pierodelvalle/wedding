@@ -7,6 +7,7 @@ import { ref, onMounted } from 'vue'
 
 const firstName = ref('')
 const lastName = ref('')
+const email = ref('')
 const mealSelection = ref('')
 const mealOptions = ref([
   { id: 'weiner-schnitzel', name: 'Weiner Schnitzel' },
@@ -74,6 +75,12 @@ onMounted(() => {
           <label for="last_name" class="w-full">
             <span class="font-medium">Last Name</span>
             <InputElement v-model="lastName" type="text" />
+          </label>
+        </div>
+        <div>
+          <label for="last_name" class="w-full">
+            <span class="font-medium">Email Address</span>
+            <InputElement v-model="email" type="text" />
           </label>
         </div>
         <fieldset class="text-center">
