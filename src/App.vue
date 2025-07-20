@@ -2,6 +2,7 @@
 import InputElement from './components/InputElement.vue'
 import HeroSection from './components/HeroSection.vue'
 import LanguageSwitch from './components/LanguageSwitch.vue'
+import ConcordiaMap from './components/ConcordiaMap.vue'
 
 import { ref, onMounted } from 'vue'
 
@@ -44,17 +45,22 @@ onMounted(() => {
   <HeroSection />
 
   <main class="bg-raspberry text-white">
-    <div class="max-w-7xl m-auto py-12 px-4" id="next">
-      <h2 class="animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight">{{ $t('details.whereHeading') }}</h2>
-      <div class="text-lg font-light">
-        <p>Concordia Club</p>
-        <p>429 Ottawa St S</p>
-        <p>Kitchener, Ontario</p>
+    <div class="flex" id="next">
+      <div class="py-12 px-4">
+        <h2 class="animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight">{{ $t('details.whereHeading') }}</h2>
+        <div class="text-lg font-light">
+          <p>Concordia Club</p>
+          <p>429 Ottawa St S</p>
+          <p>Kitchener, Ontario</p>
+        </div>
+        <h2 class="animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight">{{ $t('details.whenHeading') }}</h2>
+        <p class="text-lg font-light">Saturday April 18th, 2026</p>
       </div>
-      <h2 class="animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight">{{ $t('details.whenHeading') }}</h2>
-      <p class="text-lg font-light">Saturday April 18th, 2026</p>
+      <div class="flex-1">
+      </div>
     </div>
   </main>
+  <ConcordiaMap />
   <div>
     <div class="max-w-7xl m-auto py-12 px-4">
       <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight text-raspberry">FAQ</h2>
