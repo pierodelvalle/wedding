@@ -18,6 +18,13 @@ const weddingMapStyle = [
     ]
   },
   {
+    "featureType": "all",
+    "elementType": "geometry.fill",
+    "stylers": [
+      { "color": "#fff0e0" }
+    ]
+  },
+  {
     "featureType": "water",
     "elementType": "geometry",
     "stylers": [
@@ -30,6 +37,14 @@ const weddingMapStyle = [
     "elementType": "geometry",
     "stylers": [
       { "color": "#fff0e0" } // Landscape
+    ]
+  },
+  {
+    "featureType": "road",
+    "elementType": "geometry",
+    "stylers": [
+      { "color": "#E58A7E" },
+      { "lightness": 40 }
     ]
   },
   {
@@ -90,6 +105,38 @@ const weddingMapStyle = [
     ]
   },
   {
+    "featureType": "poi.business",
+    "elementType": "geometry",
+    "stylers": [
+      { "color": "#F3BD69" },
+      { "lightness": 40 }
+    ]
+  },
+  {
+    "featureType": "poi.medical",
+    "elementType": "geometry", 
+    "stylers": [
+      { "color": "#E58A7E" },
+      { "lightness": 50 }
+    ]
+  },
+  {
+    "featureType": "poi.school",
+    "elementType": "geometry",
+    "stylers": [
+      { "color": "#F3BD69" },
+      { "lightness": 60 }
+    ]
+  },
+  {
+    "featureType": "poi.government",
+    "elementType": "geometry",
+    "stylers": [
+      { "color": "#E06F92" },
+      { "lightness": 50 }
+    ]
+  },
+  {
     "featureType": "all",
     "elementType": "labels.text.fill",
     "stylers": [
@@ -136,6 +183,8 @@ onMounted(async () => {
       mapTypeControl: false,
       streetViewControl: false,
       fullscreenControl: false,
+      minZoom: 12,  // Prevent zooming in too far
+      maxZoom: 17,  // Prevent zooming out too far
     })
 
     // Custom marker for the venue
