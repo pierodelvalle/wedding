@@ -54,7 +54,7 @@ const imageStyle = computed(() => ({
 }))
 
 onMounted(() => {
-  rotation.value = (Math.random() * 8) - 4
+  rotation.value = (Math.random() * 6) - (Math.random() * 12)
 })
 
 function startDrag(e) {
