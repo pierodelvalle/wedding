@@ -17,6 +17,9 @@ const mealOptions = ref([
 ])
 const attending = ref(null)
 
+// Layout
+const container = "max-w-7xl m-auto py-12 px-4";
+
 onMounted(() => {
   let frame = 0;
   function animateBoil() {
@@ -45,8 +48,10 @@ onMounted(() => {
   <HeroSection />
 
   <main class="bg-raspberry text-white">
-    <div class="flex" id="next">
-      <div class="py-12 px-4">
+    <div 
+      class="flex"
+      :class="[container]">
+      <div>
         <h2 class="animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight">{{ $t('details.whereHeading') }}</h2>
         <div class="text-lg font-light">
           <p>Concordia Club</p>
@@ -62,12 +67,14 @@ onMounted(() => {
   </main>
   <ConcordiaMap />
   <div>
-    <div class="max-w-7xl m-auto py-12 px-4">
+    <div :class="[container]">
       <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight text-raspberry">FAQ</h2>
     </div>
   </div>
   <div class="">
-    <div class="max-w-7xl m-auto py-12 px-4 lg:flex gap-8">
+    <div
+      class="lg:flex gap-8"
+      :class="[container]">
       <div class="flex-1">
         <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight text-melon">{{ $t('rsvp.heading') }}</h2>
         <p>Call us at 548 994 3848. Not on wedding day tho.</p>
