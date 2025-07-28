@@ -183,8 +183,7 @@ onMounted(async () => {
       mapTypeControl: false,
       streetViewControl: false,
       fullscreenControl: false,
-      minZoom: 12,  // Prevent zooming in too far
-      maxZoom: 17,  // Prevent zooming out too far
+      minZoom: 12,
     })
 
     // Custom marker for the venue
