@@ -51,7 +51,7 @@ onMounted(() => {
   
   <HeroSection />
 
-  <main class="bg-raspberry text-white overflow-hidden">
+  <main class="bg-raspberry text-cream overflow-hidden">
     <div 
       class="flex gap-16 flex-col lg:flex-row min-h-screen"
       :class="[container]">
@@ -66,7 +66,10 @@ onMounted(() => {
           href="https://maps.app.goo.gl/QLGRpkwHUYJ8BUKv8"
           class="inline-block mt-4 rounded bg-white text-slate py-2 px-5">See in Google Maps</a>
         <h2 class="mt-12 animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight">{{ $t('details.whenHeading') }}</h2>
-        <p class="text-lg lg:text-xl font-light">Saturday April 18th, 2026</p>
+        <div class="text-lg lg:text-xl font-light">
+          <p>Saturday April 18th, 2026</p>
+          <p>3:00 PM</p>
+        </div>
         <SaveToCalendar />
       </div>
       <div class="flex-1 relative">
