@@ -20,5 +20,9 @@ END:VCALENDAR`;
 </script>
 
 <template>
-  <button @click="downloadICS">Add to Calendar</button>
+  <button 
+    class="inline-block mt-4 rounded bg-white text-slate py-2 px-5"
+    @click="downloadICS">
+    Add to Calendar
+  </button>
 </template>
