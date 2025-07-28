@@ -1,5 +1,5 @@
 <template>
-  <div ref="mapContainer" class="w-full h-full min-h-[400px]"></div>
+  <div ref="mapContainer" class="w-full h-full min-h-[75vh]"></div>
 </template>
 
 <script setup>
