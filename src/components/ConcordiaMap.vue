@@ -106,10 +106,9 @@ const weddingMapStyle = [
   },
   {
     "featureType": "poi.business",
-    "elementType": "geometry",
+    "elementType": "all",
     "stylers": [
-      { "color": "#F3BD69" },
-      { "lightness": 40 }
+      { "visibility": "off" }
     ]
   },
   {
