@@ -17,9 +17,14 @@
   --color-goldenrod: #F3BD69;
 }
 
+html {
+  overflow-x: hidden;
+}
+
 body {
   background: var(--color-cream);
-  color: var(--color-slate)
+  color: var(--color-slate);
+  overflow-x: hidden;
 }
 
 .filter-noise {

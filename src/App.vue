@@ -53,7 +53,7 @@ onMounted(() => {
   
   <HeroSection />
 
-  <main class="bg-raspberry text-cream overflow-hidden">
+  <main class="bg-raspberry text-cream">
     <div 
       class="flex gap-24 flex-col lg:flex-row"
       :class="[container]">
@@ -78,7 +78,7 @@ onMounted(() => {
           <SaveToCalendar />
         </div>
       </div>
-      <div class="flex-1 relative min-h-screen">
+      <div class="flex-1 relative min-h-[75vh]">
         <DraggableImage 
           :src="concordiaImage" 
           alt="Concordia Club" 
