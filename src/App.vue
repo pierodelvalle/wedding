@@ -1,9 +1,11 @@
 <script setup>
+
 import InputElement from './components/InputElement.vue'
 import HeroSection from './components/HeroSection.vue'
 import LanguageSwitch from './components/LanguageSwitch.vue'
 import ConcordiaMap from './components/ConcordiaMap.vue'
 import SaveToCalendar from './components/SaveToCalendar.vue'
+import DraggableImage from './components/DraggableImage.vue'
 
 import concordiaImage from './assets/img/concordia.jpeg'
 import concordiaImage2 from './assets/img/concordia.webp'
@@ -53,7 +55,7 @@ onMounted(() => {
 
   <main class="bg-raspberry text-cream overflow-hidden">
     <div 
-      class="flex gap-16 flex-col lg:flex-row min-h-screen"
+      class="flex gap-16 flex-col lg:flex-row"
       :class="[container]">
       <div>
         <h2 class="animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight">{{ $t('details.whereHeading') }}</h2>
@@ -72,9 +74,19 @@ onMounted(() => {
         </div>
         <SaveToCalendar />
       </div>
-      <div class="flex-1 relative">
-        <img class="w-144 absolute" :src="concordiaImage" alt=""/>
-        <img class="w-144 absolute top-1/2 left-1/2 -translate-1/2" :src="concordiaImage2" alt=""/>
+      <div class="flex-1 relative min-h-screen">
+        <DraggableImage 
+          :src="concordiaImage" 
+          alt="Concordia Club" 
+          :initialX="0" 
+          :initialY="0"
+          width="36rem" />
+        <DraggableImage 
+          :src="concordiaImage2" 
+          alt="Concordia Club" 
+          :initialX="0" 
+          :initialY="0"
+          width="36rem" />
       </div>
     </div>
   </main>
