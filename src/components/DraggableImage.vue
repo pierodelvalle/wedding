@@ -12,7 +12,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 
 const props = defineProps({
   src: String,
@@ -36,6 +36,7 @@ const props = defineProps({
 
 const x = ref(props.initialX)
 const y = ref(props.initialY)
+const rotation = ref(0)
 const dragging = ref(false)
 const offset = ref({ x: 0, y: 0 })
 let lastTime = 0
@@ -49,7 +50,12 @@ const imageStyle = computed(() => ({
   width: props.width,
   zIndex: 10,
   position: 'absolute',
+  transform: `rotate(${rotation.value}deg)`
 }))
+
+onMounted(() => {
+  rotation.value = (Math.random() * 8) - 4
+})
 
 function startDrag(e) {
   dragging.value = true
