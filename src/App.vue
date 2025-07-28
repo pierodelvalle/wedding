@@ -58,8 +58,8 @@ onMounted(() => {
       class="flex gap-16 flex-col lg:flex-row"
       :class="[container]">
       <div>
-        <h2 class="animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight">{{ $t('details.whereHeading') }}</h2>
-        <div class="text-lg lg:text-xl font-light">
+        <h2 class="animate-boil font-sunday text-5xl md:text-7xl mb-4 leading-tight">{{ $t('details.whereHeading') }}</h2>
+        <div class="text-lg md:text-xl ">
           <p>Concordia Club</p>
           <p>429 Ottawa St S</p>
           <p>Kitchener, Ontario</p>
@@ -67,8 +67,8 @@ onMounted(() => {
         <a 
           href="https://maps.app.goo.gl/QLGRpkwHUYJ8BUKv8"
           class="inline-block mt-4 rounded bg-white text-slate py-2 px-5">See in Google Maps</a>
-        <h2 class="mt-12 animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight">{{ $t('details.whenHeading') }}</h2>
-        <div class="text-lg lg:text-xl font-light">
+        <h2 class="mt-12 animate-boil font-sunday text-5xl md:text-7xl mb-4 leading-tight">{{ $t('details.whenHeading') }}</h2>
+        <div class="text-lg md:text-xl">
           <p>Saturday April 18th, 2026</p>
           <p>3:00 PM</p>
         </div>
@@ -136,7 +136,7 @@ onMounted(() => {
           <fieldset>
             <legend>
               <div class="font-medium">Meal Selection</div>
-              <div class="font-light italic">Includes a side of Roasted Garlic & Chive Mashed Potatoes with Red Cabbage</div>
+              <div class="italic">Includes a side of Roasted Garlic & Chive Mashed Potatoes with Red Cabbage</div>
             </legend>
             <template
               v-for="meal in mealOptions"
