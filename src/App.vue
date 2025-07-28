@@ -3,6 +3,7 @@ import InputElement from './components/InputElement.vue'
 import HeroSection from './components/HeroSection.vue'
 import LanguageSwitch from './components/LanguageSwitch.vue'
 import ConcordiaMap from './components/ConcordiaMap.vue'
+import SaveToCalendar from './components/SaveToCalendar.vue'
 
 import concordiaImage from './assets/img/concordia.jpeg'
 import concordiaImage2 from './assets/img/concordia.webp'
@@ -61,8 +62,10 @@ onMounted(() => {
           <p>429 Ottawa St S</p>
           <p>Kitchener, Ontario</p>
         </div>
+        <a href="https://maps.app.goo.gl/QLGRpkwHUYJ8BUKv8">See in Google Maps</a>
         <h2 class="mt-12 animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight">{{ $t('details.whenHeading') }}</h2>
         <p class="text-lg font-light">Saturday April 18th, 2026</p>
+        <SaveToCalendar />
       </div>
       <div class="flex-1 relative">
         <img class="w-144 absolute" :src="concordiaImage" alt=""/>
