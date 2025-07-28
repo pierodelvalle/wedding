@@ -4,6 +4,9 @@ import HeroSection from './components/HeroSection.vue'
 import LanguageSwitch from './components/LanguageSwitch.vue'
 import ConcordiaMap from './components/ConcordiaMap.vue'
 
+import concordiaImage from './assets/img/concordia.jpeg'
+import concordiaImage2 from './assets/img/concordia.webp'
+
 import { ref, onMounted } from 'vue'
 
 const firstName = ref('')
@@ -18,7 +21,7 @@ const mealOptions = ref([
 const attending = ref(null)
 
 // Layout
-const container = "max-w-7xl m-auto py-12 px-4";
+const container = "max-w-6xl m-auto py-12 px-4";
 
 onMounted(() => {
   let frame = 0;
@@ -47,9 +50,9 @@ onMounted(() => {
   
   <HeroSection />
 
-  <main class="bg-raspberry text-white">
+  <main class="bg-raspberry text-white overflow-hidden">
     <div 
-      class="flex"
+      class="flex gap-16 flex-col lg:flex-row min-h-screen"
       :class="[container]">
       <div>
         <h2 class="animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight">{{ $t('details.whereHeading') }}</h2>
@@ -58,10 +61,12 @@ onMounted(() => {
           <p>429 Ottawa St S</p>
           <p>Kitchener, Ontario</p>
         </div>
-        <h2 class="animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight">{{ $t('details.whenHeading') }}</h2>
+        <h2 class="mt-12 animate-boil font-sunday text-5xl lg:text-7xl mb-4 leading-tight">{{ $t('details.whenHeading') }}</h2>
         <p class="text-lg font-light">Saturday April 18th, 2026</p>
       </div>
-      <div class="flex-1">
+      <div class="flex-1 relative">
+        <img class="w-144 absolute" :src="concordiaImage" alt=""/>
+        <img class="w-144 absolute top-1/2 left-1/2 -translate-1/2" :src="concordiaImage2" alt=""/>
       </div>
     </div>
   </main>
