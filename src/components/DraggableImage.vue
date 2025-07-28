@@ -53,6 +53,9 @@ const imageStyle = computed(() => ({
 
 function startDrag(e) {
   dragging.value = true
+  if (e.type === 'touchstart') {
+    e.preventDefault()
+  }
   const clientX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX
   const clientY = e.type === 'touchstart' ? e.touches[0].clientY : e.clientY
   offset.value = {
@@ -68,13 +71,16 @@ function startDrag(e) {
   }
   document.addEventListener('mousemove', onDrag)
   document.addEventListener('mouseup', stopDrag)
-  document.addEventListener('touchmove', onDrag)
+  document.addEventListener('touchmove', onDrag, { passive: false })
   document.addEventListener('touchend', stopDrag)
 }
 
 function onDrag(e) {
   if (!dragging.value) return
   if (e.type === 'mousemove' && e.buttons !== 1) return
+  if (e.type === 'touchmove') {
+    e.preventDefault()
+  }
   const clientX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX
   const clientY = e.type === 'touchmove' ? e.touches[0].clientY : e.clientY
   x.value = clientX - offset.value.x
