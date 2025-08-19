@@ -3,6 +3,7 @@
     <div class="absolute w-full h-full text-center z-20 flex flex-col items-center justify-center" style="pointer-events: none;">
       <div class="max-w-3xl">
         <img class="m-auto w-140" :src="couple" alt=""/>
+        <p>{{ $t('hero.title') }}</p>
         <h1 
           class="animate-boil font-sunday text-raspberry leading-tight text-6xl lg:text-7xl mb-8 flex items-center justify-center">
           <span class="inline-block">
@@ -15,12 +16,20 @@
             Piero
           </span>
         </h1>
-        <a 
-          href="#next" 
-          class="inline-block bg-slate text-white rounded px-6 py-2"
-          style="pointer-events: auto;">
-          {{ $t('mainButton') }}
-        </a>
+        <div class="flex justify-center gap-2">
+          <a 
+            href="#next" 
+            class="inline-block bg-slate text-white rounded px-6 py-2"
+            style="pointer-events: auto;">
+            {{ $t('hero.nextButton') }}
+          </a>
+          <a 
+            href="#next" 
+            class="inline-block bg-slate text-white rounded px-6 py-2"
+            style="pointer-events: auto;">
+            {{ $t('hero.rsvpButton') }}
+          </a>
+        </div>
       </div>
     </div>
     <canvas ref="canvas" class="w-full h-[100dvh] relative top-0 left-0 z-10 bg-rose"></canvas>

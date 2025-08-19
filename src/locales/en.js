@@ -1,5 +1,9 @@
 export default {
-  mainButton: 'View event details',
+  hero: {
+    title: 'You are invited to the wedding of',
+    nextButton: 'View event details',
+    rsvpButton: 'RSVP',
+  },
   details: {
     whereHeading: 'Where',
     whenHeading: 'When',
