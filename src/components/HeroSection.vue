@@ -6,7 +6,7 @@
         <p class="mt-5 text-lg md:text-xl lg:text-2xl">{{ $t('hero.title') }}</p>
         <h1 
           class="
-            font-sunday text-raspberry leading-tight text-5xl md:text-6xl lg:text-7xl 
+            font-sunday text-scarlet leading-tight text-5xl md:text-6xl lg:text-7xl 
             -mt-1 mb-6 flex items-center justify-center">
           <span class="inline-block">
             Nikki 
@@ -76,7 +76,7 @@ function resizeCanvas() {
   canvas.value.width = window.innerWidth;
   canvas.value.height = window.innerHeight;
   // Clear canvas. Leaving this commented will prevent flowers from de-spawning on touch devices.
-  // flowers = [];
+  flowers = [];
 }
 
 function getCircleParams(adjust = 1) {

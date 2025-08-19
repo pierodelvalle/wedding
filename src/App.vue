@@ -4,6 +4,7 @@ import InputElement from './components/InputElement.vue'
 import HeroSection from './components/HeroSection.vue'
 import LanguageSwitch from './components/LanguageSwitch.vue'
 import ConcordiaMap from './components/ConcordiaMap.vue'
+import ScheduleSection from './components/ScheduleSection.vue'
 import SaveToCalendar from './components/SaveToCalendar.vue'
 import DraggableImage from './components/DraggableImage.vue'
 
@@ -94,6 +95,7 @@ onMounted(() => {
       </div>
     </div>
   </main>
+  <ScheduleSection />
   <ConcordiaMap />
   <div>
     <div :class="[container]">
