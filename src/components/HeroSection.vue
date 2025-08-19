@@ -3,9 +3,11 @@
     <div class="absolute w-full h-full text-center z-20 flex flex-col items-center justify-center" style="pointer-events: none;">
       <div class="max-w-3xl">
         <img class="m-auto w-140" :src="couple" alt=""/>
-        <p>{{ $t('hero.title') }}</p>
+        <p class="mt-5 text-xl lg:text-2xl">{{ $t('hero.title') }}</p>
         <h1 
-          class="animate-boil font-sunday text-raspberry leading-tight text-6xl lg:text-7xl mb-8 flex items-center justify-center">
+          class="animate-boil 
+            font-sunday text-raspberry leading-tight text-6xl lg:text-7xl 
+            -mt-1 mb-6 flex items-center justify-center">
           <span class="inline-block">
             Nikki 
           </span>
@@ -18,13 +20,13 @@
         </h1>
         <div class="flex justify-center gap-2">
           <a 
-            href="#next" 
+            href="#event" 
             class="inline-block bg-slate text-white rounded px-6 py-2"
             style="pointer-events: auto;">
             {{ $t('hero.nextButton') }}
           </a>
           <a 
-            href="#next" 
+            href="#rsvp" 
             class="inline-block bg-slate text-white rounded px-6 py-2"
             style="pointer-events: auto;">
             {{ $t('hero.rsvpButton') }}
@@ -74,7 +76,7 @@ function resizeCanvas() {
   canvas.value.width = window.innerWidth;
   canvas.value.height = window.innerHeight;
   // Clear canvas. Leaving this commented will prevent flowers from de-spawning on touch devices.
-  // flowers = [];
+  flowers = [];
 }
 
 // Draw each flower
@@ -97,12 +99,12 @@ function animate() {
   // Draw background circle
   const { width, height } = canvas.value;
   const isMobile = width < height; // portrait-ish heuristic
-  const radius = isMobile ? width * 0.4 : height * 0.4;
+  const radius = isMobile ? width * 0.5 : height * 0.45;
 
   ctx.save();
   ctx.beginPath();
   ctx.arc(width / 2, height / 2, radius, 0, Math.PI * 2);
-  ctx.fillStyle = "#fff";
+  ctx.fillStyle = "#fbe8d4";
   ctx.fill();
   ctx.restore();
 
@@ -196,7 +198,7 @@ function onMouseMove(e) {
   // prevent spawns inside the circle
   const { width, height } = canvas.value;
   const isMobile = width < height;
-  const radius = isMobile ? width * 0.4 : height * 0.4;
+  const radius = isMobile ? width * 0.5 : height * 0.45;
   const dx = spawnX - width / 2;
   const dy = spawnY - height / 2;
   const dist = Math.hypot(dx, dy);
