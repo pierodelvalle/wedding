@@ -94,6 +94,19 @@ function animate() {
   ctx.clearRect(0, 0, canvas.value.width, canvas.value.height);
   const now = performance.now();
 
+  // Draw background circle
+  const { width, height } = canvas.value;
+  const isMobile = width < height; // portrait-ish heuristic
+  const radius = isMobile ? width * 0.4 : height * 0.4;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(width / 2, height / 2, radius, 0, Math.PI * 2);
+  ctx.fillStyle = "#fff";
+  ctx.fill();
+  ctx.restore();
+
+  // Update flowers
   flowers.forEach(f => {
     const age = now - f.createdAt;
     if (age < 750) {
@@ -113,6 +126,7 @@ function animate() {
     }
   });
 
+  // Delete old flowers
   flowers = flowers.filter(f => now - f.createdAt < 10000);
   flowers.forEach(drawFlower);
 
@@ -178,6 +192,17 @@ function onMouseMove(e) {
 
   const spawnX = e.clientX - rect.left;
   const spawnY = e.clientY - rect.top;
+
+  // prevent spawns inside the circle
+  const { width, height } = canvas.value;
+  const isMobile = width < height;
+  const radius = isMobile ? width * 0.4 : height * 0.4;
+  const dx = spawnX - width / 2;
+  const dy = spawnY - height / 2;
+  const dist = Math.hypot(dx, dy);
+  if (dist < radius) return; // inside circle → block spawn
+
+  // prevent flowers from spawning too close to eachother
   const isTooClose = flowers.some(flower => {
     const dx = flower.x - spawnX;
     const dy = flower.y - spawnY;
