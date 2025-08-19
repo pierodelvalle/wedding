@@ -2,11 +2,11 @@
   <div class="relative w-full h-full">
     <div class="absolute w-full h-full text-center z-20 flex flex-col items-center justify-center" style="pointer-events: none;">
       <div class="max-w-3xl">
-        <img class="m-auto w-140" :src="couple" alt=""/>
-        <p class="mt-5 text-xl lg:text-2xl">{{ $t('hero.title') }}</p>
+        <img class="m-auto w-120 [@media(min-height:800px)]:w-140" :src="couple" alt=""/>
+        <p class="mt-5 text-lg md:text-xl lg:text-2xl">{{ $t('hero.title') }}</p>
         <h1 
-          class="animate-boil 
-            font-sunday text-raspberry leading-tight text-6xl lg:text-7xl 
+          class="
+            font-sunday text-raspberry leading-tight text-5xl md:text-6xl lg:text-7xl 
             -mt-1 mb-6 flex items-center justify-center">
           <span class="inline-block">
             Nikki 
@@ -104,7 +104,7 @@ function animate() {
   ctx.save();
   ctx.beginPath();
   ctx.arc(width / 2, height / 2, radius, 0, Math.PI * 2);
-  ctx.fillStyle = "#fbe8d4";
+  ctx.fillStyle = "#fff0e2";
   ctx.fill();
   ctx.restore();
 
