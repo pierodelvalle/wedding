@@ -49,9 +49,9 @@ import flower_yellow from '@/assets/img/flower_yellow.webp';
 
 // List flower image URLs
 const flowerSrc = [
-  flower_orange,
+  //flower_orange,
   flower_pink,
-  flower_purple,
+  //flower_purple,
   flower_white,
   flower_yellow,
 ]
@@ -181,8 +181,13 @@ function spawnFlowerCrown() {
   const { centerX, centerY, radius } = getCanvasCircleParams();
   for (let i = 0; i < 30; i++) {
     const angle = (i / 30) * 2 * Math.PI;
-    const x = centerX + radius * Math.cos(angle);
-    const y = centerY + radius * Math.sin(angle);
+
+    const { width, height } = canvas.value;
+    const isMobile = width < height;
+    const adjustedRadius = isMobile ? radius * 1.5 : radius;
+
+    const x = centerX + adjustedRadius * Math.cos(angle);
+    const y = centerY + adjustedRadius * Math.sin(angle);
     flowers.push(createFlower({ x, y }));
   }
 }
