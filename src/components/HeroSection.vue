@@ -30,12 +30,19 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
 import couple from '@/assets/couple.png';
+import flower_orange from '@/assets/img/flower_orange.webp';
+import flower_pink from '@/assets/img/flower_pink.webp';
+import flower_purple from '@/assets/img/flower_purple.webp';
+import flower_white from '@/assets/img/flower_white.webp';
+import flower_yellow from '@/assets/img/flower_yellow.webp';
 
 // List flower image URLs
 const flowerSrc = [
-  'https://static.vecteezy.com/system/resources/thumbnails/014/033/597/small_2x/white-daisy-transparent-free-png.png',
-  'https://www.nativeblooms.com/wp-content/uploads/2023/01/rhoslyn-roses-3-768x768.png',
-  'https://static.vecteezy.com/system/resources/previews/044/813/553/non_2x/calendula-flower-isolated-on-transparent-background-png.png'
+  flower_orange,
+  flower_pink,
+  flower_purple,
+  flower_white,
+  flower_yellow,
 ]
 
 // Preload flower images
@@ -110,7 +117,7 @@ function createFlower({ x, y }) {
     x,
     y,
     size: 0,
-    maxSize: 25 + Math.random() * 100,
+    maxSize: 50 + Math.random() * 100,
     rotation: Math.random() * 2 * Math.PI,
     rotationSpeed: (Math.random() - 0.5) * 0.05,
     opacity: 1,
@@ -123,7 +130,7 @@ function getCanvasCircleParams() {
   const rect = canvas.value.getBoundingClientRect();
   const centerX = rect.width / 2;
   const centerY = rect.height / 2;
-  const radius = Math.min(rect.width, rect.height) * 0.35;
+  const radius = Math.min(rect.width, rect.height) * 0.5;
   return { rect, centerX, centerY, radius };
 }
 
@@ -131,6 +138,15 @@ function spawnRandomFlower() {
   if (flowers.length >= 100) return;
   const { centerX, centerY, radius } = getCanvasCircleParams();
   const angle = Math.random() * 2 * Math.PI;
+
+  const isTooClose = flowers.some(flower => {
+    const dx = flower.x - spawnX;
+    const dy = flower.y - spawnY;
+    return Math.hypot(dx, dy) < 10;
+  });
+
+  if (isTooClose) return;
+
   const x = centerX + radius * Math.cos(angle);
   const y = centerY + radius * Math.sin(angle);
   flowers.push(createFlower({ x, y }));
@@ -138,8 +154,8 @@ function spawnRandomFlower() {
 
 function spawnFlowerCrown() {
   const { centerX, centerY, radius } = getCanvasCircleParams();
-  for (let i = 0; i < 20; i++) {
-    const angle = (i / 20) * 2 * Math.PI;
+  for (let i = 0; i < 30; i++) {
+    const angle = (i / 30) * 2 * Math.PI;
     const x = centerX + radius * Math.cos(angle);
     const y = centerY + radius * Math.sin(angle);
     flowers.push(createFlower({ x, y }));
@@ -156,7 +172,7 @@ function onMouseMove(e) {
   const isTooClose = flowers.some(flower => {
     const dx = flower.x - spawnX;
     const dy = flower.y - spawnY;
-    return Math.hypot(dx, dy) < 50;
+    return Math.hypot(dx, dy) < 60;
   });
   if (isTooClose) return;
 
@@ -178,7 +194,7 @@ onMounted(() => {
     spawnFlowerCrown();
     touchSpawnInterval = setInterval(() => {
       spawnRandomFlower();
-    }, 500); 
+    }, 1000); 
   }
   animate();
 });
