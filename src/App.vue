@@ -17,9 +17,9 @@ const lastName = ref('')
 const email = ref('')
 const mealSelection = ref('')
 const mealOptions = ref([
-  { id: 'weiner-schnitzel', name: 'Weiner Schnitzel' },
-  { id: 'chicken-breast', name: 'Chicken Breast with White Wine and Mushroom Sauce' },
-  { id: 'vegan', name: 'Vegan Option' }
+  'weiner-schnitzel',
+  'chicken-breast',
+  'ravioli',
 ])
 const attending = ref(null)
 
@@ -111,43 +111,43 @@ onMounted(() => {
       <form class="flex-1">
         <div class="flex gap-4">
           <label for="first_name" class="w-full">
-            <span class="font-medium">First Name</span>
+            <span class="font-medium">{{ $t(`form.fields.firstName`) }}</span>
             <InputElement v-model="firstName" type="text" />
           </label>
           <label for="last_name" class="w-full">
-            <span class="font-medium">Last Name</span>
+            <span class="font-medium">{{ $t(`form.fields.lastName`) }}</span>
             <InputElement v-model="lastName" type="text" />
           </label>
         </div>
         <div>
           <label for="last_name" class="w-full">
-            <span class="font-medium">Email Address</span>
+            <span class="font-medium">{{ $t(`form.fields.email`) }}</span>
             <InputElement v-model="email" type="text" />
           </label>
         </div>
         <fieldset class="text-center">
-          <legend class="font-medium">Will you be joining us?</legend>
+          <legend class="font-medium">{{ $t(`form.fields.attending`) }}</legend>
           <label for="attending_yes">
             <input v-model="attending" type="radio" id="attending_yes" value="yes" name="attending"/>
-            Yes
+            {{ $t(`form.attending.yes`) }}
           </label>
           <label for="attending_no">
             <input v-model="attending" type="radio" id="attending_no" value="no" name="attending"/>
-            No
+            {{ $t(`form.attending.no`) }}
           </label>
         </fieldset>
         <template v-if="attending === 'yes'">
           <fieldset>
             <legend>
-              <div class="font-medium">Meal Selection</div>
+              <div class="font-medium">{{ $t(`form.fields.meal`) }}</div>
               <div class="italic">Includes a side of Roasted Garlic & Chive Mashed Potatoes with Red Cabbage</div>
             </legend>
             <template
               v-for="meal in mealOptions"
-              :key="meal.id">
-              <label :for="meal.id" class="block">
-                <input v-model="mealSelection" type="radio" :id="meal.id" :value="meal.name"/>
-                {{ meal.name }}
+              :key="meal">
+              <label :for="meal" class="block">
+                <input v-model="mealSelection" type="radio" :id="`meal-${meal}`" :value="meal"/>
+                {{ $t(`form.meal.${meal}`) }}
               </label>
             </template>
           </fieldset>

@@ -6,5 +6,32 @@ export default {
   },
   rsvp: {
     heading: "RSVP, please!",
+  },
+  form: {
+    fields: {
+      firstName: 'First Name',
+      lastName: 'Last Name',
+      email: 'Email',
+      attending: 'Will you be joining us?',
+      meal: 'Meal Selection',
+      restrictions: 'Dietary Restrictions',
+      message: 'Message',
+    },
+    attending: {
+      yes: 'Yes',
+      no: 'No',
+    },
+    restrictions: {
+      vegan: 'Vegan',
+      vegetarian: 'Vegetarian',
+      glutenFree: 'Gluten Free',
+      dairyFree: 'Dairy Free',
+      others: 'Others',
+    },
+    meal: {
+      'weiner-schnitzel': 'Weiner Schnitzel',
+      'chicken-breast': 'Chicken Breast with White Wine and Mushroom Sauce',
+      'ravioli': 'Butternut Squash Ravioli',
+    }
   }
 }

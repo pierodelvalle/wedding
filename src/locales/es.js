@@ -6,5 +6,32 @@ export default {
   },
   rsvp: {
     heading: "Confírmanos tu asistencia!",
+  },
+  form: {
+    fields: {
+      firstName: 'Nombre',
+      lastName: 'Apellido',
+      email: 'Correo Electrónico',
+      attending: '¿Asistirás al evento?',
+      meal: 'Selección de Plato',
+      restrictions: 'Restricciones Dietarias',
+      message: 'Mensaje',
+    },
+    attending: {
+      yes: 'Sí',
+      no: 'No',
+    },
+    restrictions: {
+      vegan: 'Vegano',
+      vegetarian: 'Vegetariano',
+      glutenFree: 'Sin Gluten',
+      dairyFree: 'Sin Lácteos',
+      others: 'Otros',
+    },
+    meal: {
+      'weiner-schnitzel': 'Weiner Schnitzel',
+      'chicken-breast': 'Pechuga de Pollo con Salsa de Champiñones y Vino Blanco',
+      'ravioli': 'Ravioles de Calabaza Moscada',
+    }
   }
 }
