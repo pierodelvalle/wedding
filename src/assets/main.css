@@ -22,7 +22,7 @@
 
   --color-raspberry: #F06793;
   --color-raspberry-100: #F7ADC3;
-  --color-raspberry-50: #FDE4E7;
+  --color-raspberry-50: #ffe5e5;
 
   --color-melon: #F8A084;
   --color-melon-100: #FCD3C1;
@@ -67,6 +67,16 @@ body {
 
 .animate-boil {
   filter: url(#boil);
+}
+
+.v-enter-active,
+.v-leave-active {
+  transition: opacity 1s ease;
+}
+
+.v-enter-from,
+.v-leave-to {
+  opacity: 0;
 }
 
 @import "tailwindcss";

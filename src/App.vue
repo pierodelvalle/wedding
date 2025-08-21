@@ -141,42 +141,46 @@ onMounted(() => {
             {{ $t(`form.attending.no`) }}
           </label>
         </fieldset>
-        <template v-if="attending === 'yes'">
-          <fieldset>
-            <legend class="text-slate mb-2">
-              {{ $t(`form.fields.meal`) }}
-            </legend>
-            <template
-              v-for="meal in mealOptions"
-              :key="meal">
-              <label :for="`meal_${meal}`" class="block mb-2">
-                <input v-model="mealSelection" type="radio" :id="`meal_${meal}`" :value="meal"/>
-                {{ $t(`form.meal.${meal}`) }}
-              </label>
-            </template>
-          </fieldset>
-        </template>
-        <template v-if="mealSelection && attending === 'yes'">
-          <fieldset>
-            <legend class="text-slate mb-2">
-              {{ $t(`form.fields.restrictions`) }}
-            </legend>
-            <div
-                v-for="restrictions in restrictionsOptions"
-                class="flex gap-2 mb-2"
-                :key="restrictions">
-                <label 
-                  :for="`restrictions_${restrictions}`"
-                  class="block">
-                  <input v-model="restrictionsSelection" type="checkbox" :id="`restrictions_${restrictions}`" :value="restrictions"/>
-                  {{ $t(`form.restrictions.${restrictions}`) }}
+        <Transition>  
+          <template v-if="attending === 'yes'">
+            <fieldset>
+              <legend class="text-slate mb-2">
+                {{ $t(`form.fields.meal`) }}
+              </legend>
+              <template
+                v-for="meal in mealOptions"
+                :key="meal">
+                <label :for="`meal_${meal}`" class="block mb-2">
+                  <input v-model="mealSelection" type="radio" :id="`meal_${meal}`" :value="meal"/>
+                  {{ $t(`form.meal.${meal}`) }}
                 </label>
-                <div v-if="restrictions === 'others' && restrictionsSelection.includes('others')">
-                  <input class="bg-white border-melon border" type="text" placeholder=""/>
-                </div>
-            </div>
-          </fieldset>
-        </template>
+              </template>
+            </fieldset>
+          </template>
+        </Transition>
+        <Transition>
+          <template v-if="mealSelection && attending === 'yes'">
+            <fieldset>
+              <legend class="text-slate mb-2">
+                {{ $t(`form.fields.restrictions`) }}
+              </legend>
+              <div
+                  v-for="restrictions in restrictionsOptions"
+                  class="flex gap-2 mb-2"
+                  :key="restrictions">
+                  <label
+                    :for="`restrictions_${restrictions}`"
+                    class="block">
+                    <input v-model="restrictionsSelection" type="checkbox" :id="`restrictions_${restrictions}`" :value="restrictions"/>
+                    {{ $t(`form.restrictions.${restrictions}`) }}
+                  </label>
+                  <div v-if="restrictions === 'others' && restrictionsSelection.includes('others')">
+                    <input class="bg-white border-melon border" type="text" placeholder=""/>
+                  </div>
+              </div>
+            </fieldset>
+          </template>
+        </Transition>
         <button type="submit" class="px-6 py-4 bg-raspberry text-white w-full cursor-pointer">Submit</button>
       </form>
     </div>
