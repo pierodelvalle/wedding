@@ -26,11 +26,21 @@
         <fieldset class="text-center">
           <legend class="text-slate">{{ $t(`form.fields.attending`) }}</legend>
           <label for="attending_yes">
-            <input v-model="attending" type="radio" id="attending_yes" value="yes" name="attending"/>
+            <input 
+              v-model="attending"
+              type="radio"
+              id="attending_yes"
+              value="yes"
+              name="attending"/>
             {{ $t(`form.attending.yes`) }}
           </label>
           <label for="attending_no">
-            <input v-model="attending" type="radio" id="attending_no" value="no" name="attending"/>
+            <input 
+              v-model="attending"
+              type="radio"
+              id="attending_no"
+              value="no"
+              name="attending"/>
             {{ $t(`form.attending.no`) }}
           </label>
         </fieldset>
@@ -44,7 +54,11 @@
                 v-for="meal in mealOptions"
                 :key="meal">
                 <label :for="`meal_${meal}`" class="block mb-2">
-                  <input v-model="mealSelection" type="radio" :id="`meal_${meal}`" :value="meal"/>
+                  <input 
+                    v-model="mealSelection" 
+                    type="radio"
+                    :id="`meal_${meal}`"
+                    :value="meal"/>
                   {{ $t(`form.meal.${meal}`) }}
                 </label>
               </template>
@@ -64,11 +78,20 @@
                   <label
                     :for="`restrictions_${restrictions}`"
                     class="block">
-                    <input v-model="restrictionsSelection" type="checkbox" :id="`restrictions_${restrictions}`" :value="restrictions"/>
+                    <input 
+                      v-model="restrictionsSelection" 
+                      type="checkbox" 
+                      :id="`restrictions_${restrictions}`" 
+                      :value="restrictions"/>
                     {{ $t(`form.restrictions.${restrictions}`) }}
                   </label>
-                  <div v-if="restrictions === 'others' && restrictionsSelection.includes('others')">
-                    <input class="bg-white border-melon border" type="text" placeholder=""/>
+                  <div 
+                    v-if="restrictions === 'others' && restrictionsSelection.includes('others')">
+                    <input 
+                      v-model="restrictionsOtherField"
+                      class="bg-white border-melon border" 
+                      type="text"
+                      placeholder=""/>
                   </div>
               </div>
             </fieldset>
