@@ -71,7 +71,11 @@ body {
 
 .v-enter-active,
 .v-leave-active {
-  transition: opacity 1s ease;
+  transition: opacity 750ms ease-out;
+}
+
+.v-leave-active {
+  transition: opacity 250ms linear;
 }
 
 .v-enter-from,
