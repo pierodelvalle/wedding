@@ -9,8 +9,10 @@
   --font-sunday: "Sunday", sans-serif;
   --font-sans: "Avenir", sans-serif;
 
+  --color-cream-light: #FFFBF8;
   --color-cream: #FFF6ED;
-  --color-cream-500: #ffefe1;
+  --color-cream-dark: #ffefe1;
+  
   --color-slate: #37595F;
 
   --color-scarlet: #ef4066;
@@ -18,14 +20,14 @@
   --color-lilac: #B37EB1;
   --color-lilac-100: #DEB9D8; 
 
-  --color-raspberry: #E06F92;
+  --color-raspberry: #F06793;
   --color-raspberry-100: #F7ADC3;
   --color-raspberry-50: #FDE4E7;
 
-  --color-melon: #E58A7E;
+  --color-melon: #F8A084;
   --color-melon-100: #FCD3C1;
 
-  --color-goldenrod: #F3BD69;
+  --color-goldenrod: #FFD65C;
   --color-goldenrod-100: #FFEB95;
 }
 

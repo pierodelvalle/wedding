@@ -28,8 +28,8 @@ export default {
     restrictions: {
       vegan: 'Vegan',
       vegetarian: 'Vegetarian',
-      glutenFree: 'Gluten Free',
-      dairyFree: 'Dairy Free',
+      'gluten-free': 'Gluten Free',
+      'dairy-free': 'Dairy Free',
       others: 'Others',
     },
     meal: {

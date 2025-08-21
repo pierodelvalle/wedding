@@ -6,7 +6,7 @@
         <p class="mt-5 text-lg md:text-xl lg:text-2xl">{{ $t('hero.title') }}</p>
         <h1 
           class="
-            font-sunday text-scarlet leading-tight text-5xl md:text-6xl lg:text-7xl 
+            font-sunday text-raspberry leading-tight text-5xl md:text-6xl lg:text-7xl 
             -mt-1 mb-6 flex items-center justify-center">
           <span class="inline-block">
             Nikki 
@@ -48,10 +48,18 @@ import flower_yellow from '@/assets/img/flower_yellow.webp';
 
 // Flower images
 const flowerSrc = [
-  // flower_orange,
+  flower_orange,
   flower_pink,
-  // flower_purple,
+  flower_pink,
+  flower_pink,
+  flower_purple,
   flower_white,
+  flower_white,
+  flower_white,
+  flower_white,
+  flower_white,
+  flower_yellow,
+  flower_yellow,
   flower_yellow,
 ];
 
@@ -190,14 +198,14 @@ function animate() {
   ctx.clearRect(0, 0, canvas.value.width, canvas.value.height);
   const now = performance.now();
 
-  // background circle
-  const { centerX, centerY, radius } = getCircleParams();
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
-  ctx.fillStyle = "#fff0e2";
-  ctx.fill();
-  ctx.restore();
+  // // background circle
+  // const { centerX, centerY, radius } = getCircleParams();
+  // ctx.save();
+  // ctx.beginPath();
+  // ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+  // ctx.fillStyle = "#fff0e2";
+  // ctx.fill();
+  // ctx.restore();
 
   // update + draw flowers
   flowers = flowers.filter(f => updateFlower(f, now));
