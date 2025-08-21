@@ -46,7 +46,7 @@
         </fieldset>
         <Transition>  
           <template v-if="attending === 'yes'">
-            <fieldset>
+            <fieldset ref="meal-section">
               <legend class="text-slate mb-2">
                 {{ $t(`form.fields.meal`) }}
               </legend>
@@ -67,7 +67,7 @@
         </Transition>
         <Transition>
           <template v-if="mealSelection && attending === 'yes'">
-            <fieldset>
+            <fieldset ref="restriction-section">
               <legend class="text-slate mb-2">
                 {{ $t(`form.fields.restrictions`) }}
               </legend>
@@ -104,7 +104,7 @@
 </template>
 <script setup>
 import InputElement from './InputElement.vue'
-import { ref } from 'vue'
+import { ref, watch, useTemplateRef, nextTick } from 'vue'
 
 const firstName = ref('')
 const lastName = ref('')
@@ -125,5 +125,22 @@ const restrictionsOptions = ref([
   'others',
 ])
 const attending = ref(null)
+
+const mealSection = useTemplateRef('meal-section');
+const restrictionSection = useTemplateRef('restriction-section');
+
+watch(attending, async (newValue, oldValue) => {
+  if (newValue === 'yes') {
+    await nextTick()
+    mealSection.value?.scrollIntoView({ behavior: 'smooth' })
+  }
+})
+
+watch(mealSelection, async (newValue, oldValue) => {
+  if (oldValue === null && newValue) {
+    await nextTick()
+    restrictionSection.value?.scrollIntoView({ behavior: 'smooth' })
+  }
+})
 
 </script>
