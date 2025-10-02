@@ -14,21 +14,19 @@
   --color-cream-dark: #ffefe1;
   
   --color-slate: #37595F;
+  
+  --color-lilac: #d4cadb;
+  --color-sage: #c5ddc9;
 
-  --color-scarlet: #ef4066;
+  --color-scarlet: #bd4539;
+  --color-melon: #dc8f83;
 
-  --color-lilac: #B37EB1;
-  --color-lilac-100: #DEB9D8; 
+  --color-raspberry: #d36097;
+  --color-pink: #f4afc0;
 
-  --color-raspberry: #F06793;
-  --color-raspberry-100: #F7ADC3;
-  --color-raspberry-50: #ffe5e5;
-
-  --color-melon: #F8A084;
-  --color-melon-100: #FCD3C1;
-
-  --color-goldenrod: #FFD65C;
-  --color-goldenrod-100: #FFEB95;
+  --color-orange: #e98a3a;
+  --color-goldenrod: #f2bd77;
+  --color-seashell: #fee3c8;
 }
 
 html {

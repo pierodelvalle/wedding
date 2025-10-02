@@ -39,7 +39,7 @@
 </template>
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
-import couple from '@/assets/couple.png';
+import couple from '@/assets/couple.webp';
 import flower_orange from '@/assets/img/flower_orange.webp';
 import flower_pink from '@/assets/img/flower_pink.webp';
 import flower_purple from '@/assets/img/flower_purple.webp';
