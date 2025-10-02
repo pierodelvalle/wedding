@@ -48,7 +48,7 @@ onMounted(() => {
       :class="[container]">
       <div class="flex flex-col md:flex-row gap-16 lg:flex-col">
         <div class="md:flex-1 lg:flex-none">
-          <h2 class="animate-boil font-sunday text-5xl md:text-7xl mb-4 leading-tight">{{ $t('details.whereHeading') }}</h2>
+          <h2 class="animate-boil font-kansas font-bold text-5xl md:text-7xl mb-4 leading-none">{{ $t('details.whereHeading') }}</h2>
           <div class="text-lg md:text-xl ">
             <p>Concordia Club</p>
             <p>429 Ottawa St S</p>
@@ -59,7 +59,7 @@ onMounted(() => {
             class="inline-block mt-4 rounded bg-white text-slate py-2 px-5">See in Google Maps</a>
         </div>
         <div class="md:flex-1 lg:flex-none">
-          <h2 class="animate-boil font-sunday text-5xl md:text-7xl mb-4 leading-tight">{{ $t('details.whenHeading') }}</h2>
+          <h2 class="animate-boil font-kansas font-bold text-5xl md:text-7xl mb-4 leading-none">{{ $t('details.whenHeading') }}</h2>
           <div class="text-lg md:text-xl">
             <p>Saturday April 18th, 2026</p>
             <p>3:00 PM</p>

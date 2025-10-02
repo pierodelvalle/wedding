@@ -1,24 +1,10 @@
 <template>
   <div class="relative w-full h-full">
     <div class="absolute w-full h-full text-center z-20 flex flex-col items-center justify-center" style="pointer-events: none;">
-      <div class="max-w-3xl">
-        <img class="m-auto w-120 [@media(min-height:800px)]:w-140" :src="couple" alt=""/>
-        <p class="mt-5 text-lg md:text-xl lg:text-2xl">{{ $t('hero.title') }}</p>
-        <h1 
-          class="
-            font-sunday text-raspberry leading-tight text-5xl md:text-6xl lg:text-7xl 
-            -mt-1 mb-6 flex items-center justify-center">
-          <span class="inline-block">
-            Nikki 
-          </span>
-          <span class="text-5xl mx-2">
-            &
-          </span>
-          <span class="inline-block">
-            Piero
-          </span>
-        </h1>
-        <div class="flex justify-center gap-2">
+      <div class="max-w-xl px-4">
+        <img class="m-auto object-cover w-full" :src="couple" alt=""/>
+        <img class="m-auto object-cover w-full" :src="lettering" alt=""/>
+        <div class="hidden justify-center gap-2">
           <a 
             href="#event" 
             class="inline-block bg-slate text-white rounded px-6 py-2"
@@ -40,6 +26,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
 import couple from '@/assets/couple.webp';
+import lettering from '@/assets/lettering.png';
 import flower_orange from '@/assets/img/flower_orange.webp';
 import flower_pink from '@/assets/img/flower_pink.webp';
 import flower_purple from '@/assets/img/flower_purple.webp';

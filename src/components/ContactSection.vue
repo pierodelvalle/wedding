@@ -3,7 +3,7 @@
     <div
       class="max-w-2xl m-auto py-12 px-6 md:px-10">
       <div class="text-center">
-        <h2 class="animate-boil font-sunday text-5xl lg:text-6xl mb-4 leading-tight text-raspberry">{{ $t('rsvp.heading') }}</h2>
+        <h2 class="animate-boil font-kansas font-bold text-5xl lg:text-6xl mb-4 leading-none text-raspberry">{{ $t('rsvp.heading') }}</h2>
         <p>Call us at 548 994 3848. Not on wedding day tho.</p>
       </div>
       <form class="mt-4 flex flex-col gap-4">
