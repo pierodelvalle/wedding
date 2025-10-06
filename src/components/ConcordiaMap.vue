@@ -180,8 +180,8 @@ onMounted(async () => {
       mapTypeControl: false,
       streetViewControl: false,
       fullscreenControl: false,
-      minZoom: 12,
-      maxZoom: -1,
+      minZoom: 5,
+      maxZoom: 20,
     })
 
     // Custom marker for the venue
