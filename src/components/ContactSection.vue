@@ -3,28 +3,43 @@
     <div
       class="max-w-2xl m-auto py-12 px-6 md:px-10">
       <div class="text-center">
-        <h2 class="animate-boil font-kansas font-bold text-5xl lg:text-6xl mb-4 leading-none text-raspberry">{{ $t('rsvp.heading') }}</h2>
+        <h2 class="animate-boil font-kansas font-bold text-5xl lg:text-6xl mb-4 leading-none text-raspberry">
+          <div class="flex gap-x-4 justify-center flex-wrap">
+            <div 
+              v-for="(w, i) in heading"
+              class="flex flex-nowrap">
+              <span
+                v-for="(ch, j) in w"
+                :key="`${ch}-${w}-${$i18n.locale}`"
+                class="inline-block"
+                data-aos="fade-up"
+                :data-aos-delay="(j * 50) + (i === 0 ? 0 : heading[i - 1].length * 50)">
+                {{ ch }}
+              </span>
+            </div>
+          </div>
+        </h2>
         <p>Call us at 548 994 3848. Not on wedding day tho.</p>
       </div>
       <form class="mt-4 flex flex-col gap-4">
         <div class="flex gap-4">
           <label for="first_name" class="w-full">
-            <span class="text-slate">{{ $t(`form.fields.firstName`) }}</span>
+            <span class="text-slate font-medium">{{ $t(`form.fields.firstName`) }}</span>
             <InputElement v-model="firstName" type="text" />
           </label>
           <label for="last_name" class="w-full">
-            <span class="text-slate">{{ $t(`form.fields.lastName`) }}</span>
+            <span class="text-slate font-medium">{{ $t(`form.fields.lastName`) }}</span>
             <InputElement v-model="lastName" type="text" />
           </label>
         </div>
         <div>
-          <label for="last_name" class="w-full">
-            <span class="text-slate">{{ $t(`form.fields.email`) }}</span>
+          <label for="email" class="w-full">
+            <span class="text-slate font-medium">{{ $t(`form.fields.email`) }}</span>
             <InputElement v-model="email" type="text" />
           </label>
         </div>
         <fieldset class="text-center">
-          <legend class="text-slate">{{ $t(`form.fields.attending`) }}</legend>
+          <legend class="text-slate font-medium">{{ $t(`form.fields.attending`) }}</legend>
           <label for="attending_yes">
             <input 
               v-model="attending"
@@ -104,7 +119,19 @@
 </template>
 <script setup>
 import InputElement from './InputElement.vue'
-import { ref, watch, useTemplateRef, nextTick } from 'vue'
+import { ref, computed, watch, useTemplateRef, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+// UI Properties
+
+const { t } = useI18n();
+
+const heading = computed(() => {
+  return t('rsvp.heading').split(" ");
+})
+
+
+// Form Data
 
 const firstName = ref('')
 const lastName = ref('')
