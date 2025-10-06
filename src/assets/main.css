@@ -7,7 +7,7 @@
 
 @theme {
   --font-kansas: "new-kansas-swash", sans-serif;
-  --font-sans: "Avenir", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
 
   --color-cream-light: #FFFBF8;
   --color-cream: #FFF6ED;
@@ -23,6 +23,7 @@
 
   --color-raspberry: #d36097;
   --color-pink: #f4afc0;
+  --color-rose: #FFF2F5;
 
   --color-orange: #e98a3a;
   --color-goldenrod: #f2bd77;
