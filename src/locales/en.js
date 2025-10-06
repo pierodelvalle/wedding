@@ -1,4 +1,7 @@
 export default {
+  main: {
+    switchLang: "Language",
+  },
   hero: {
     title: 'You are invited to the wedding of',
     nextButton: 'View event details',

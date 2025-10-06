@@ -1,4 +1,7 @@
 export default {
+  main: {
+    switchLang: "Idioma",
+  },
   hero: {
     title: 'Estás invitado a la boda de',
     nextButton: 'Ver detalles del evento',
@@ -9,7 +12,7 @@ export default {
     whenHeading: 'Cuándo',
   },
   rsvp: {
-    heading: "Confírmanos tu asistencia!",
+    heading: "¡Confírmanos tu asistencia!",
   },
   form: {
     fields: {
