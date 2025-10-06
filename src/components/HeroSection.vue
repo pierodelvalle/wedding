@@ -20,7 +20,7 @@
         </div>
       </div>
     </div>
-    <canvas ref="canvas" class="w-full h-[100dvh] relative top-0 left-0 z-10 bg-rose"></canvas>
+    <canvas ref="canvas" class="w-full h-[100dvh] relative top-0 left-0 z-10"></canvas>
   </div>
 </template>
 <script setup>
