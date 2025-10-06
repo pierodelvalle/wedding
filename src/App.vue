@@ -10,10 +10,19 @@ import DraggableImage from './components/DraggableImage.vue'
 import concordiaImage from './assets/img/concordia.jpeg'
 import concordiaImage2 from './assets/img/concordia.webp'
 
-import { onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 
 // Layout
 const container = "max-w-6xl m-auto py-12 px-6 md:px-10";
+
+let photoPosition = {};
+if (window.innerWidth < 768) {
+  photoPosition.second = { x: 20, y: 200,};
+} else if (window.innerWidth < 1024) {
+  photoPosition.second = { x: 175, y: 200,};
+} else {
+  photoPosition.second = { x: 200, y: 200,};
+}
 
 onMounted(() => {
   let frame = 0;
@@ -33,20 +42,18 @@ onMounted(() => {
 <template>
   <svg width="0" height="0" style="position: absolute;">
     <filter id="boil">
-      <feTurbulence id="turb" baseFrequency="0.02" numOctaves="2" seed="2" result="turb"/>
-      <feDisplacementMap in2="turb" in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+      <feTurbulence id="turb" baseFrequency="0.02" numOctaves="2" seed="2" result="turb" />
+      <feDisplacementMap in2="turb" in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G" />
     </filter>
   </svg>
 
   <LanguageSwitch />
-  
+
   <HeroSection />
 
   <main class="bg-raspberry text-cream">
-    <div 
-      class="flex gap-24 flex-col lg:flex-row"
-      :class="[container]">
-      <div class="flex flex-col md:flex-row gap-16 lg:flex-col">
+    <div class="flex gap-24 flex-col lg:flex-row" :class="[container]">
+      <div class="flex flex-col md:flex-row gap-16 lg:flex-col justify-center">
         <div class="md:flex-1 lg:flex-none">
           <h2 class="animate-boil font-kansas font-bold text-5xl md:text-7xl mb-4 leading-none">{{ $t('details.whereHeading') }}</h2>
           <div class="text-lg md:text-xl ">
@@ -77,8 +84,8 @@ onMounted(() => {
         <DraggableImage 
           :src="concordiaImage2" 
           alt="Concordia Club" 
-          :initialX="0" 
-          :initialY="0"
+          :initialX="photoPosition.second.x" 
+          :initialY="photoPosition.second.y"
           width="36rem" />
       </div>
     </div>
