@@ -174,7 +174,7 @@ onMounted(async () => {
     }
 
     const map = new Map(mapContainer.value, {
-      zoom: 10,
+      zoom: 13,
       center: concordiaClub,
       styles: weddingMapStyle,
       mapTypeControl: false,
