@@ -8,27 +8,33 @@ import { Loader } from '@googlemaps/js-api-loader'
 
 const mapContainer = ref(null)
 
+const colors = {
+  cream: '#FFF6ED',
+  melon: '#dc8f83',
+  raspberry: '#d36097',
+}
+
 // Custom map style matching your wedding colors
 const weddingMapStyle = [
   {
     "featureType": "all",
     "elementType": "geometry",
     "stylers": [
-      { "color": "#fff0e0" } // Background
+      { "color": colors.cream }
     ]
   },
   {
     "featureType": "all",
     "elementType": "geometry.fill",
     "stylers": [
-      { "color": "#fff0e0" }
+      { "color": colors.cream }
     ]
   },
   {
     "featureType": "water",
     "elementType": "geometry",
     "stylers": [
-      { "color": "#E58A7E" }, // Water
+      { "color": colors.melon },
       { "lightness": 20 }
     ]
   },
@@ -36,14 +42,14 @@ const weddingMapStyle = [
     "featureType": "landscape",
     "elementType": "geometry",
     "stylers": [
-      { "color": "#fff0e0" } // Landscape
+      { "color": colors.cream } // Landscape
     ]
   },
   {
     "featureType": "road",
     "elementType": "geometry",
     "stylers": [
-      { "color": "#E58A7E" },
+      { "color": colors.melon },
       { "lightness": 40 }
     ]
   },
@@ -51,7 +57,7 @@ const weddingMapStyle = [
     "featureType": "road.highway",
     "elementType": "geometry",
     "stylers": [
-      { "color": "#E06F92" }, // Highways
+      { "color": colors.raspberry },
       { "lightness": 10 }
     ]
   },
@@ -59,7 +65,7 @@ const weddingMapStyle = [
     "featureType": "road.arterial",
     "elementType": "geometry",
     "stylers": [
-      { "color": "#E06F92" }, // Olive arterial roads
+      { "color": colors.raspberry },
       { "lightness": 50 }
     ]
   },
@@ -67,7 +73,7 @@ const weddingMapStyle = [
     "featureType": "road.local",
     "elementType": "geometry",
     "stylers": [
-      { "color": "#E58A7E" },
+      { "color": colors.melon },
       { "lightness": 60 }
     ]
   },
@@ -75,7 +81,7 @@ const weddingMapStyle = [
     "featureType": "poi",
     "elementType": "geometry",
     "stylers": [
-      { "color": "#E58A7E" }, // Points of interest
+      { "color": colors.melon },
       { "lightness": 60 }
     ]
   },
@@ -83,7 +89,7 @@ const weddingMapStyle = [
     "featureType": "poi.park",
     "elementType": "geometry",
     "stylers": [
-      { "color": "#F3BD69" }, // Parks
+      { "color": "#F3BD69" },
       { "lightness": 80 }
     ]
   },
@@ -91,7 +97,7 @@ const weddingMapStyle = [
     "featureType": "transit",
     "elementType": "geometry",
     "stylers": [
-      { "color": "#E06F92" }, // Transit
+      { "color": colors.raspberry },
       { "lightness": 40 }
     ]
   },
@@ -99,7 +105,7 @@ const weddingMapStyle = [
     "featureType": "administrative",
     "elementType": "geometry.stroke",
     "stylers": [
-      { "color": "#d34d52" }, // Borders
+      { "color": "#d34d52" },
       { "lightness": 40 },
       { "weight": 1 }
     ]
@@ -115,7 +121,7 @@ const weddingMapStyle = [
     "featureType": "poi.medical",
     "elementType": "geometry", 
     "stylers": [
-      { "color": "#E58A7E" },
+      { "color": colors.melon },
       { "lightness": 50 }
     ]
   },
@@ -128,18 +134,10 @@ const weddingMapStyle = [
     ]
   },
   {
-    "featureType": "poi.government",
-    "elementType": "geometry",
-    "stylers": [
-      { "color": "#E06F92" },
-      { "lightness": 50 }
-    ]
-  },
-  {
     "featureType": "all",
     "elementType": "labels.text.fill",
     "stylers": [
-      { "color": "#000" } // Text
+      { "color": "#000" }
     ]
   },
   {
@@ -176,13 +174,14 @@ onMounted(async () => {
     }
 
     const map = new Map(mapContainer.value, {
-      zoom: 15,
+      zoom: 10,
       center: concordiaClub,
       styles: weddingMapStyle,
       mapTypeControl: false,
       streetViewControl: false,
       fullscreenControl: false,
       minZoom: 12,
+      maxZoom: -1,
     })
 
     // Custom marker for the venue
