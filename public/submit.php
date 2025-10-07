@@ -10,7 +10,7 @@ $data = [
     'attending' => $_POST['attending'],
     'mealSelection' => $_POST['mealSelection'],
     'restrictionSelection' => $_POST['restrictionSelection'],
-    'restrictionsOtherField' => filter_var($_POST['restrictionsOtherField'] ?? '', FILTER_SANITIZE_STRING),
+    'restrictionOtherField' => filter_var($_POST['restrictionOtherField'] ?? '', FILTER_SANITIZE_STRING),
 ];
 
 // Opciones para request de Google Sheets
