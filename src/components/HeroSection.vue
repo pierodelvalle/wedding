@@ -40,10 +40,21 @@ const flowerSrc = [
   flower_orange,
   flower_pink,
   flower_white,
-  flower_white,
-  flower_yellow,
   flower_yellow,
 ];
+const flowerWeights = [0.1, 0.3, 0.3, 0.3];
+
+function getRandomFlower() {
+  const rand = Math.random();
+  let cumulative = 0;
+
+  for (let i = 0; i < flowerArray.length; i++) {
+    cumulative += flowerWeights[i];
+    if (rand < cumulative) {
+      return flowerArray[i];
+    }
+  }
+}
 
 // Preload images
 const flowerArray = flowerSrc.map(src => {
@@ -85,7 +96,7 @@ function isMobile() {
 
 function createFlower({ x, y }) {
   const now = performance.now();
-  const image = flowerArray[Math.floor(Math.random() * flowerArray.length)];
+  const image = getRandomFlower();
   return {
     x,
     y,
