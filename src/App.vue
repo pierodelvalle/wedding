@@ -63,7 +63,7 @@ onMounted(() => {
           </div>
           <a 
             href="https://maps.app.goo.gl/QLGRpkwHUYJ8BUKv8"
-            class="inline-block mt-4 rounded bg-white text-slate py-2 px-5">See in Google Maps</a>
+            class="inline-block mt-4 rounded bg-white hover:bg-seashell text-slate py-2 px-5">See in Google Maps</a>
         </div>
         <div class="md:flex-1 lg:flex-none">
           <h2 class="animate-boil font-kansas font-bold text-5xl md:text-7xl md:-ml-7 leading-none">{{ $t('details.whenHeading') }}</h2>
