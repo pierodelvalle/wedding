@@ -113,7 +113,11 @@
             </fieldset>
           </template>
         </Transition>
-        <button type="submit" class="px-6 py-4 bg-raspberry text-white w-full cursor-pointer">Submit</button>
+        <button
+          class="px-6 py-4 bg-raspberry text-white w-full cursor-pointer"
+          @click="submit">
+          Submit
+        </button>
       </form>
     </div>
   </section>
