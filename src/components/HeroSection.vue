@@ -154,14 +154,6 @@ function spawnRandomFlower() {
   spawnAt(centerX + radius * Math.cos(angle), centerY + radius * Math.sin(angle));
 }
 
-function spawnFlowerCrown() {
-  const { centerX, centerY, radius } = getCircleParams(1.5);
-  for (let i = 0; i < 30; i++) {
-    const angle = (i / 30) * 2 * Math.PI;
-    spawnAt(centerX + radius * Math.cos(angle), centerY + radius * Math.sin(angle));
-  }
-}
-
 // ---------- Events ----------
 
 function onMouseMove(e) {
@@ -215,7 +207,6 @@ onMounted(() => {
   window.addEventListener('resize', resizeCanvas);
   window.addEventListener('mousemove', onMouseMove);
   if (isTouchDevice()) {
-    //spawnFlowerCrown();
     touchSpawnInterval = setInterval(spawnRandomFlower, 10);
   }
   animate();
