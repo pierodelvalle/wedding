@@ -32,7 +32,6 @@ import couple from '@/assets/couple.webp';
 import lettering from '@/assets/lettering.png';
 import flower_orange from '@/assets/img/flower_orange.webp';
 import flower_pink from '@/assets/img/flower_pink.webp';
-import flower_purple from '@/assets/img/flower_purple.webp';
 import flower_white from '@/assets/img/flower_white.webp';
 import flower_yellow from '@/assets/img/flower_yellow.webp';
 
@@ -40,15 +39,8 @@ import flower_yellow from '@/assets/img/flower_yellow.webp';
 const flowerSrc = [
   flower_orange,
   flower_pink,
-  flower_pink,
-  flower_pink,
-  flower_purple,
   flower_white,
   flower_white,
-  flower_white,
-  flower_white,
-  flower_white,
-  flower_yellow,
   flower_yellow,
   flower_yellow,
 ];
@@ -98,7 +90,7 @@ function createFlower({ x, y }) {
     x,
     y,
     size: 0,
-    maxSize: 50 + Math.random() * 50,
+    maxSize: 50 + Math.random() * 60,
     rotation: Math.random() * 2 * Math.PI,
     rotationSpeed: (Math.random() - 0.5) * 0.05,
     opacity: 1,
@@ -136,12 +128,12 @@ function updateFlower(f, now) {
   return age < 10000; // keep alive?
 }
 
-function isTooClose(x, y, minDist = 30) {
+function isTooClose(x, y, minDist = 50) {
   return flowers.some(f => Math.hypot(f.x - x, f.y - y) < minDist);
 }
 
 function spawnAt(x, y) {
-  if (flowers.length >= 300 || isTooClose(x, y)) return;
+  if (flowers.length >= 100 || isTooClose(x, y)) return;
   flowers.push(createFlower({ x, y }));
 }
 
