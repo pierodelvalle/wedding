@@ -22,7 +22,7 @@
         </h2>
         <p>Call us at 548 994 3848. Not on wedding day tho.</p>
       </div>
-      <form class="mt-4 flex flex-col gap-4">
+      <form class="mt-4 flex flex-col gap-4" @submit.prevent="submit">
         <div class="flex gap-4">
           <label for="first_name" class="w-full">
             <span class="text-slate font-medium">{{ $t(`form.fields.firstName`) }}</span>
@@ -113,9 +113,7 @@
             </fieldset>
           </template>
         </Transition>
-        <button
-          class="px-6 py-4 bg-raspberry text-white w-full cursor-pointer"
-          @click="submit">
+        <button class="px-6 py-4 bg-raspberry text-white w-full cursor-pointer">
           Submit
         </button>
       </form>
