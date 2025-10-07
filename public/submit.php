@@ -1,6 +1,6 @@
 <?php
 // Variables
-$GOOGLE_APPS_SCRIPT_URL = '';
+$GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzMQj4ZOCzSDOM45W28HnWNsfn0TgR4eofkIj_JaGU7iTMc6EVlE7pOJyvYAJhM3teE/exec';
 
 // Sanitize input
 $data = [

@@ -95,16 +95,16 @@
                     :for="`restrictions_${restrictions}`"
                     class="block">
                     <input 
-                      v-model="restrictionsSelection" 
+                      v-model="restrictionSelection" 
                       type="checkbox" 
                       :id="`restrictions_${restrictions}`" 
                       :value="restrictions"/>
                     {{ $t(`form.restrictions.${restrictions}`) }}
                   </label>
                   <div 
-                    v-if="restrictions === 'others' && restrictionsSelection.includes('others')">
+                    v-if="restrictions === 'others' && restrictionSelection.includes('others')">
                     <input 
-                      v-model="restrictionsOtherField"
+                      v-model="restrictionOtherField"
                       class="bg-white border-melon border" 
                       type="text"
                       placeholder=""/>
@@ -143,8 +143,8 @@ const mealOptions = ref([
   'chicken-breast',
   'ravioli',
 ])
-const restrictionsSelection = ref([])
-const restrictionsOtherField = ref('')
+const restrictionSelection = ref([])
+const restrictionOtherField = ref('')
 const restrictionsOptions = ref([
   'vegan',
   'vegetarian',
@@ -171,4 +171,23 @@ watch(mealSelection, async (newValue, oldValue) => {
   }
 })
 
+async function submit() {
+  const formData = new FormData();
+
+  formData.append('firstName', firstName.value);
+  formData.append('lastName', lastName.value);
+  formData.append('email', email.value);
+  formData.append('attending', attending.value);
+  formData.append('mealSelection', mealSelection.value);
+  formData.append('restrictionSelection', restrictionSelection.value);
+  formData.append('restrictionOtherField', restrictionOtherField.value);
+
+  const res = await fetch('https://api.hanawase.com/wedding/submit.php', {
+    method: 'POST',
+    body: formData,
+  })
+
+  const data = await res.json();
+  console.log(data);
+}
 </script>
