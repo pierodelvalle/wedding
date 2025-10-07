@@ -15,6 +15,10 @@ export default {
     heading: "RSVP, please!",
   },
   form: {
+    message: {
+      success: "Your information has been sent!",
+      error: 'An error ocurred! Please try again or refresh the page.'
+    },
     fields: {
       firstName: 'First Name',
       lastName: 'Last Name',

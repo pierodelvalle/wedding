@@ -30,17 +30,15 @@ try {
     $googleResponse = file_get_contents($GOOGLE_APPS_SCRIPT_URL, false, $context);
 
     if ($googleResponse === false) {
-        throw new Exception("No se pudo guardar la información. Inténtalo nuevamente.");
+        throw new Exception("GOOGLE_SHEET_ERROR");
     }
 
     echo json_encode([
         'status' => 'success',
-        'message' => 'Formulario enviado correctamente.'
     ]);
 } catch (Exception $e) {
     http_response_code(500);
     echo json_encode([
         'status' => 'error',
-        'message' => $e->getMessage() ?: 'Ocurrió un error. Por favor, inténtalo más tarde.'
     ]);
 }

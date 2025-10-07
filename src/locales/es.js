@@ -15,6 +15,10 @@ export default {
     heading: "¡Confírmanos tu asistencia!",
   },
   form: {
+    message: {
+      success: "!Se han enviado tus datos!",
+      error: '!Ocurrió un error enviando tus datos! Por favor, inténtalo de nuevo o actualiza la página.'
+    },
     fields: {
       firstName: 'Nombre',
       lastName: 'Apellido',

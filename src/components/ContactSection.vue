@@ -113,10 +113,18 @@
             </fieldset>
           </template>
         </Transition>
-        <button class="px-6 py-4 bg-raspberry text-white w-full cursor-pointer">
+        <button 
+          :disabled="submitIsDisabled"
+          class="px-6 py-4 bg-raspberry text-white w-full cursor-pointer">
           Submit
         </button>
       </form>
+      <p 
+        v-if="responseMessage"
+        class="mt-4 p-4 border rounded"
+        :class="responseIsSuccess ? 'border-green-400  bg-green-100 text-green-600' : 'border-red-300  bg-red-100 text-red-500'">
+        {{ responseMessage }}
+      </p>
     </div>
   </section>
 </template>
@@ -132,6 +140,10 @@ const { t } = useI18n();
 const heading = computed(() => {
   return t('rsvp.heading').split(" ");
 })
+
+const submitIsDisabled = ref(false);
+const responseMessage = ref('');
+const responseIsSuccess = ref(null);
 
 
 // Form Data
@@ -174,6 +186,8 @@ watch(mealSelection, async (newValue, oldValue) => {
 })
 
 async function submit() {
+  submitIsDisabled.value = true;
+
   const formData = new FormData();
 
   formData.append('firstName', firstName.value);
@@ -190,6 +204,26 @@ async function submit() {
   })
 
   const data = await res.json();
-  console.log(data);
+
+  if (data.status === "success") {
+    // Set localized message
+    responseIsSuccess.value = true;
+    responseMessage.value = t('form.success');
+
+    // Reset fields
+    firstName.value = "";
+    lastName.value = "";
+    email.value = "";
+    attending.value = null;
+    mealSelection.value = null;
+    restrictionSelection.value = [];
+    restrictionOtherField.value = "";
+
+  } else {
+    responseIsSuccess.value = false;
+    responseMessage.value = t('form.error');
+  }
+
+  submitIsDisabled.value = false;
 }
 </script>
