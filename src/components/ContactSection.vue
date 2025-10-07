@@ -1,7 +1,7 @@
 <template>
   <section class="bg-cream-light">
     <div
-      class="max-w-2xl m-auto py-12 px-6 md:px-10">
+      class="max-w-2xl m-auto py-24 px-6 md:px-10">
       <div class="text-center">
         <h2 class="animate-boil font-kansas font-bold text-5xl lg:text-6xl mb-4 leading-none text-raspberry">
           <div class="flex gap-x-4 justify-center flex-wrap">
@@ -13,6 +13,7 @@
                 :key="`${ch}-${w}-${$i18n.locale}`"
                 class="inline-block"
                 data-aos="fade-up"
+                data-aos-once="true"
                 :data-aos-delay="(j * 50) + (i === 0 ? 0 : heading[i - 1].length * 50)">
                 {{ ch }}
               </span>
@@ -62,7 +63,7 @@
         <Transition>  
           <template v-if="attending === 'yes'">
             <fieldset ref="meal-section">
-              <legend class="text-slate mb-2">
+              <legend class="text-slate font-medium mb-2">
                 {{ $t(`form.fields.meal`) }}
               </legend>
               <template
@@ -83,7 +84,7 @@
         <Transition>
           <template v-if="mealSelection && attending === 'yes'">
             <fieldset ref="restriction-section">
-              <legend class="text-slate mb-2">
+              <legend class="text-slate font-medium mb-2">
                 {{ $t(`form.fields.restrictions`) }}
               </legend>
               <div
