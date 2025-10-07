@@ -3,7 +3,7 @@
     :src="src"
     :alt="alt"
     :style="imageStyle"
-    class="absolute cursor-move select-none shadow-lg border-12 border-cream"
+    class="absolute cursor-move select-none shadow-lg border-8 md:border-12 border-cream"
     @mousedown="startDrag"
     @touchstart="startDrag"
     @dragstart.prevent
