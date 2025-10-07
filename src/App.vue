@@ -75,18 +75,22 @@ onMounted(() => {
         </div>
       </div>
       <div class="flex-1 relative min-h-[75vh]">
-        <DraggableImage 
-          :src="concordiaImage" 
-          alt="Concordia Club" 
-          :initialX="0" 
-          :initialY="0"
-          width="36rem" />
-        <DraggableImage 
-          :src="concordiaImage2" 
-          alt="Concordia Club" 
-          :initialX="photoPosition.second.x" 
-          :initialY="photoPosition.second.y"
-          width="36rem" />
+        <div data-aos="fade-up">
+          <DraggableImage
+            :src="concordiaImage"
+            alt="Concordia Club"
+            :initialX="0"
+            :initialY="0"
+            width="36rem" />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="200">
+          <DraggableImage 
+            :src="concordiaImage2" 
+            alt="Concordia Club" 
+            :initialX="photoPosition.second.x" 
+            :initialY="photoPosition.second.y"
+            width="36rem" />
+        </div>
       </div>
     </div>
   </main>
