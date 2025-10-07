@@ -3,7 +3,7 @@
     <div class="absolute w-full h-full text-center z-20 flex flex-col items-center justify-center" style="pointer-events: none;">
       <div class="max-w-xl px-4 mb-12">
         <img class="m-auto object-cover w-full" :src="couple" alt=""/>
-        <img class="m-auto object-cover w-full" :src="lettering" alt=""/>
+        <img class="m-auto object-cover w-full animate-boil" :src="lettering" alt=""/>
         <div class="hidden justify-center gap-2">
           <a 
             href="#event" 
