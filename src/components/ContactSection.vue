@@ -35,17 +35,17 @@
           <div class="flex gap-4">
             <label for="first_name" class="w-full">
               <span class="text-slate font-medium">{{ $t(`form.fields.firstName`) }}</span>
-              <InputElement v-model="firstName" type="text" />
+              <InputElement v-model="firstName" type="text" required/>
             </label>
             <label for="last_name" class="w-full">
               <span class="text-slate font-medium">{{ $t(`form.fields.lastName`) }}</span>
-              <InputElement v-model="lastName" type="text" />
+              <InputElement v-model="lastName" type="text" required/>
             </label>
           </div>
           <div>
             <label for="email" class="w-full">
               <span class="text-slate font-medium">{{ $t(`form.fields.email`) }}</span>
-              <InputElement v-model="email" type="text" />
+              <InputElement v-model="email" type="text" required/>
             </label>
           </div>
           <fieldset class="text-center">
@@ -61,7 +61,7 @@
                   id="attending_yes"
                   value="yes"
                   class="h-0 w-0"
-                  name="attending"/>
+                  name="attending" required/>
                 {{ $t(`form.attending.yes`) }}
               </label>
               <label
@@ -221,6 +221,8 @@ async function submit() {
 
   const formData = new FormData();
 
+  console.log(restrictionOtherField.value);
+
   formData.append('firstName', firstName.value);
   formData.append('lastName', lastName.value);
   formData.append('email', email.value);
@@ -235,6 +237,8 @@ async function submit() {
   })
 
   const data = await res.json();
+
+  console.log(data);
 
   if (data.status === "success") {
     // Set localized message
