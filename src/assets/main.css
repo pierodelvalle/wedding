@@ -6,7 +6,7 @@
 }
 
 @theme {
-  --font-kansas: "new-kansas-swash", sans-serif;
+  --font-kansas: "new-kansas-swash", "new-kansas", sans-serif;
   --font-sans: "DM Sans", sans-serif;
 
   --color-cream-light: #FFFBF8;
