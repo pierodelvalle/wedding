@@ -21,7 +21,7 @@ END:VCALENDAR`;
 
 <template>
   <button 
-    class="inline-block mt-4 rounded bg-white hover:bg-seashell cursor-pointer text-slate py-2 px-5"
+    class="inline-block mt-4 rounded bg-raspberry text-white hover:bg-seashell cursor-pointer py-2 px-5"
     @click="downloadICS">
     {{ $t('details.addToCalendar') }}
   </button>

@@ -51,11 +51,13 @@ onMounted(() => {
 
   <HeroSection />
 
-  <main class="bg-raspberry text-cream">
+  <main class="bg-seashell text-scarlet">
     <div class="flex gap-24 flex-col lg:flex-row" :class="[container]">
       <div class="flex flex-col md:flex-row gap-16 lg:flex-col justify-center">
         <div class="md:flex-1 lg:flex-none">
-          <h2 class="animate-boil font-kansas font-bold text-5xl md:text-7xl md:-ml-7 leading-none">{{ $t('details.whereHeading') }}</h2>
+          <h2 class="animate-boil text-raspberry font-kansas font-bold text-5xl md:text-7xl md:-ml-7 leading-none">
+            {{ $t('details.whereHeading') }}
+          </h2>
           <div class="text-lg md:text-xl font-light">
             <p>Concordia Club</p>
             <p>429 Ottawa St S</p>
@@ -63,10 +65,12 @@ onMounted(() => {
           </div>
           <a 
             href="https://maps.app.goo.gl/QLGRpkwHUYJ8BUKv8"
-            class="inline-block mt-4 rounded bg-white hover:bg-seashell text-slate py-2 px-5">{{ $t('details.saveToMaps') }}</a>
+            class="inline-block mt-4 rounded bg-raspberry hover:bg-seashell text-white py-2 px-5">{{ $t('details.saveToMaps') }}</a>
         </div>
         <div class="md:flex-1 lg:flex-none">
-          <h2 class="animate-boil font-kansas font-bold text-5xl md:text-7xl md:-ml-7 leading-none">{{ $t('details.whenHeading') }}</h2>
+          <h2 class="animate-boil text-raspberry font-kansas font-bold text-5xl md:text-7xl md:-ml-7 leading-none">
+            {{ $t('details.whenHeading') }}
+          </h2>
           <div class="text-lg md:text-xl font-light">
             <p>Saturday April 18th, 2026</p>
             <p>3:00 PM</p>
