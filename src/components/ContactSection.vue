@@ -1,13 +1,13 @@
 <template>
   <section class="bg-cream relative">
     <div class="
-      grid grid-cols-2 md:grid-cols-[1fr_minmax(0,520px)_1fr]
+      grid grid-cols-2 md:grid-cols-[1fr_minmax(auto,520px)_1fr]
       gap-y-12 md:gap-0
       pt-24 pb-48 
       px-6 md:px-0 xl:px-12">
       <div class="grid items-end relative">
-        <img :src="sketchbook" class="absolute -bottom-24 md:-bottom-32 right-0 w-72" alt=""/>
-        <img :src="coffee" class="relative xl:static -left-12 w-72" alt=""/>
+        <img :src="sketchbook" class="absolute -bottom-24 md:-bottom-32 right-0 md:min-w-48 w-72" alt=""/>
+        <img :src="coffee" class="relative xl:static -left-12 md:min-w-48 w-72" alt=""/>
       </div>
       <div class="order-first col-span-full md:col-auto md:order-[unset]">
         <div class="text-center">
@@ -135,8 +135,8 @@
         </p>
       </div>
       <div class="grid items-end justify-end relative">
-        <img :src="cake" class="relative xl:static -right-12 w-72" alt=""/>
-        <img :src="tulips" class="absolute -bottom-24 md:-bottom-32 left-0 w-72" alt=""/>
+        <img :src="cake" class="relative xl:static -right-12 md:min-w-48 w-72" alt=""/>
+        <img :src="tulips" class="absolute -bottom-24 md:-bottom-32 left-0 md:min-w-48 w-72" alt=""/>
       </div>
     </div>
   </section>
