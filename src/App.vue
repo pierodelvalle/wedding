@@ -55,8 +55,8 @@ onMounted(() => {
   <main class="bg-seashell text-scarlet">
     <div class="flex gap-24 flex-col lg:flex-row" :class="[container]">
       <div class="flex flex-col md:flex-row gap-16 lg:flex-col justify-center">
-        <div class="md:flex-1 lg:flex-none">
-          <h2 class="animate-boil text-raspberry font-kansas italic font-bold text-5xl md:text-7xl md:-ml-7 leading-none">
+        <div class="md:flex-1 lg:flex-none text-center lg:text-left">
+          <h2 class="animate-boil text-raspberry font-kansas italic font-bold text-5xl md:text-6xl lg:text-7xl md:-ml-7 leading-none">
             {{ $t('details.whereHeading') }}
           </h2>
           <div class="text-lg md:text-xl font-light">
@@ -68,8 +68,8 @@ onMounted(() => {
             {{ $t('details.saveToMaps') }}
           </EventButton>
         </div>
-        <div class="md:flex-1 lg:flex-none">
-          <h2 class="animate-boil text-raspberry font-kansas italic font-bold text-5xl md:text-7xl md:-ml-7 leading-none">
+        <div class="md:flex-1 lg:flex-none text-center lg:text-left">
+          <h2 class="animate-boil text-raspberry font-kansas italic font-bold text-5xl md:text-6xl lg:text-7xl md:-ml-7 leading-none">
             {{ $t('details.whenHeading') }}
           </h2>
           <div class="text-lg md:text-xl font-light">
@@ -101,5 +101,11 @@ onMounted(() => {
   </main>
   <ScheduleSection />
   <ConcordiaMap />
+  <a
+    class="bg-scarlet hover:bg-maroon transition-all text-white text-center block p-12 font-kansas font-italic font-bold text-3xl"
+    href="https://www.myregistry.com/giftlist/nikkiandpiero"
+    target="_blank">
+    {{ $t('registry.button') }}
+  </a>
   <ContactSection />
 </template>

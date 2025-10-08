@@ -3,7 +3,7 @@ export default {
     switchLang: "Idioma",
   },
   hero: {
-    title: 'Estás invitado a la boda de',
+    title: 'Estás invitado a',
     nextButton: 'Ver detalles del evento',
     rsvpButton: 'RSVP',
   },
@@ -12,6 +12,10 @@ export default {
     whenHeading: 'Cuándo',
     saveToMaps: 'Ver en Google Maps',
     addToCalendar: 'Añadir al Calendario',
+  },
+  registry: {
+    heading: "Lista de bodas",
+    button: "Ver Lista",
   },
   rsvp: {
     heading: "¡Confírmanos tu asistencia!",

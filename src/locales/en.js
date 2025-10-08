@@ -16,6 +16,10 @@ export default {
   rsvp: {
     heading: "RSVP, please!",
   },
+  registry: {
+    heading: "Registry",
+    button: "See Registry List",
+  },
   form: {
     message: {
       success: "Your information has been sent!",

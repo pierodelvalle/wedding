@@ -133,8 +133,8 @@
             </template>
           </Transition>
           <button 
-            :disabled="submitIsDisabled"
-            class="px-6 py-4 bg-raspberry text-white w-full cursor-pointer">
+            :disabled="isLoading"
+            class="px-6 py-4 bg-raspberry text-white w-full cursor-pointer disabled:bg-grey">
             Submit
           </button>
         </form>
@@ -172,7 +172,7 @@ const heading = computed(() => {
   return t('rsvp.heading').split(" ");
 })
 
-const submitIsDisabled = ref(false);
+const isLoading = ref(false);
 const responseMessage = ref('');
 const responseIsSuccess = ref(null);
 
@@ -217,7 +217,7 @@ watch(mealSelection, async (newValue, oldValue) => {
 })
 
 async function submit() {
-  submitIsDisabled.value = true;
+  isLoading.value = true;
 
   const formData = new FormData();
 
@@ -243,7 +243,7 @@ async function submit() {
   if (data.status === "success") {
     // Set localized message
     responseIsSuccess.value = true;
-    responseMessage.value = t('form.success');
+    responseMessage.value = t('form.message.success');
 
     // Reset fields
     firstName.value = "";
@@ -256,9 +256,9 @@ async function submit() {
 
   } else {
     responseIsSuccess.value = false;
-    responseMessage.value = t('form.error');
+    responseMessage.value = t('form.message.error');
   }
 
-  submitIsDisabled.value = false;
+  isLoading.value = false;
 }
 </script>
