@@ -12,7 +12,7 @@
       </div>
       <div class="order-first col-span-full md:col-auto md:order-[unset]">
         <div class="text-center">
-          <h2 class="animate-boil font-kansas font-bold text-5xl lg:text-6xl mb-4 leading-none text-raspberry">
+          <h2 class="animate-boil font-kansas italic font-bold text-5xl lg:text-6xl mb-4 leading-none text-raspberry">
             <div class="flex gap-x-4 justify-center flex-wrap">
               <div 
                 v-for="(w, i) in heading"

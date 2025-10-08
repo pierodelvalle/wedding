@@ -56,7 +56,7 @@ onMounted(() => {
     <div class="flex gap-24 flex-col lg:flex-row" :class="[container]">
       <div class="flex flex-col md:flex-row gap-16 lg:flex-col justify-center">
         <div class="md:flex-1 lg:flex-none">
-          <h2 class="animate-boil text-raspberry font-kansas font-bold text-5xl md:text-7xl md:-ml-7 leading-none">
+          <h2 class="animate-boil text-raspberry font-kansas italic font-bold text-5xl md:text-7xl md:-ml-7 leading-none">
             {{ $t('details.whereHeading') }}
           </h2>
           <div class="text-lg md:text-xl font-light">
@@ -69,7 +69,7 @@ onMounted(() => {
           </EventButton>
         </div>
         <div class="md:flex-1 lg:flex-none">
-          <h2 class="animate-boil text-raspberry font-kansas font-bold text-5xl md:text-7xl md:-ml-7 leading-none">
+          <h2 class="animate-boil text-raspberry font-kansas italic font-bold text-5xl md:text-7xl md:-ml-7 leading-none">
             {{ $t('details.whenHeading') }}
           </h2>
           <div class="text-lg md:text-xl font-light">
