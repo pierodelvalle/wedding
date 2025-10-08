@@ -53,8 +53,8 @@
             <div class="flex gap-1 mt-2">
               <label
                 for="attending_yes"
-                class="h-12 flex items-center justify-center w-full cursor-pointer"
-                :class="attending === 'yes' ? 'border border-raspberry bg-rose': 'hover:bg-rose'">
+                class="h-12 flex items-center justify-center w-full cursor-pointer border"
+                :class="attending === 'yes' ? 'border-raspberry bg-rose': 'border-seashell hover:bg-rose hover:border-raspberry'">
                 <input 
                   v-model="attending"
                   type="radio"
@@ -66,8 +66,8 @@
               </label>
               <label
                 for="attending_no"
-                class="h-12 flex items-center justify-center w-full cursor-pointer"
-                :class="attending === 'no' ? 'border border-raspberry bg-rose': 'hover:bg-rose'">
+                class="h-12 flex items-center justify-center w-full cursor-pointer border"
+                :class="attending === 'no' ? 'border-raspberry bg-rose': 'border-seashell hover:bg-rose hover:border-raspberry'">
                 <input 
                   v-model="attending"
                   type="radio"
