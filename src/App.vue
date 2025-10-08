@@ -75,7 +75,7 @@ onMounted(() => {
         </div>
       </div>
       <div class="flex-1 relative min-h-[75vh]">
-        <div data-aos="fade-up">
+        <div data-aos="fade-up" class="relative z-10">
           <DraggableImage
             :src="concordiaImage"
             alt="Concordia Club"
@@ -83,7 +83,7 @@ onMounted(() => {
             :initialY="0"
             width="36rem" />
         </div>
-        <div data-aos="fade-up" data-aos-delay="200">
+        <div data-aos="fade-up" data-aos-delay="200" class="relative z-20">
           <DraggableImage 
             :src="concordiaImage2" 
             alt="Concordia Club" 
