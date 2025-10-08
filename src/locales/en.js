@@ -10,6 +10,8 @@ export default {
   details: {
     whereHeading: 'Where',
     whenHeading: 'When',
+    saveToMaps: 'See in Google Maps',
+    addToCalendar: 'Add to Calendar',
   },
   rsvp: {
     heading: "RSVP, please!",

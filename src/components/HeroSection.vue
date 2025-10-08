@@ -139,19 +139,34 @@ function updateFlower(f, now) {
   return age < 10000; // keep alive?
 }
 
-function isTooClose(x, y, minDist = 50) {
+function isTooClose(x, y, minDist = 40) {
   return flowers.some(f => Math.hypot(f.x - x, f.y - y) < minDist);
 }
 
 function spawnAt(x, y) {
-  if (flowers.length >= 100 || isTooClose(x, y)) return;
+  if (flowers.length >= 200 || isTooClose(x, y)) return;
   flowers.push(createFlower({ x, y }));
 }
 
 function spawnRandomFlower() {
+  const rect = canvas.value.getBoundingClientRect();
   const { centerX, centerY, radius } = getCircleParams(isMobile() ? 1.5 : 1.15);
-  const angle = Math.random() * 2 * Math.PI;
-  spawnAt(centerX + radius * Math.cos(angle), centerY + radius * Math.sin(angle));
+
+  // try a few times to pick a random point outside the circle (rejection sampling)
+  const maxAttempts = 20;
+  for (let i = 0; i < maxAttempts; i++) {
+    const x = Math.random() * rect.width;
+    const y = Math.random() * rect.height;
+    if (Math.hypot(x - centerX, y - centerY) >= radius) {
+      spawnAt(x, y);
+      return;
+    }
+  }
+
+  // fallback: if sampling failed, spawn on the circle's edge (just outside)
+  const angle = Math.random() * Math.PI * 2;
+  const fallbackRadius = radius + 10;
+  spawnAt(centerX + fallbackRadius * Math.cos(angle), centerY + fallbackRadius * Math.sin(angle));
 }
 
 // ---------- Events ----------
