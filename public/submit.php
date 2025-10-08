@@ -2,6 +2,10 @@
 // Variables
 $GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzMQj4ZOCzSDOM45W28HnWNsfn0TgR4eofkIj_JaGU7iTMc6EVlE7pOJyvYAJhM3teE/exec';
 
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    exit(0); // handle preflight requests
+}
+
 // Sanitize input
 $data = [
     'firstName' => filter_var($_POST['firstName'] ?? '', FILTER_SANITIZE_STRING),
@@ -24,6 +28,9 @@ $options = [
 
 // Enviar formulario
 header('Content-Type: application/json');
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Methods: POST, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type");
 
 try {
     $context = stream_context_create($options);
