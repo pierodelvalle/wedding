@@ -106,6 +106,7 @@ function createFlower({ x, y }) {
     rotationSpeed: (Math.random() - 0.5) * 0.05,
     opacity: 1,
     createdAt: now,
+    lifespan: 8000 + Math.random() * 8000,
     image,
   };
 }
@@ -121,6 +122,7 @@ function drawFlower(flower) {
 
 function updateFlower(f, now) {
   const age = now - f.createdAt;
+  const lifespan = f.lifespan || 10000;
 
   if (age < 750) {
     // bounce grow
@@ -130,13 +132,13 @@ function updateFlower(f, now) {
     f.size = f.maxSize * bounce;
     f.opacity = 1;
     f.rotation += f.rotationSpeed;
-  } else if (age < 9000) {
+  } else if (age < lifespan - 1000) {
     f.opacity = 1;
-  } else if (age < 10000) {
-    f.opacity = 1 - (age - 9000) / 1000;
+  } else if (age < lifespan) {
+    f.opacity = 1 - (age - (lifespan - 1000)) / 1000;
   }
 
-  return age < 10000; // keep alive?
+  return age < lifespan; // keep alive until its randomized lifespan
 }
 
 function isTooClose(x, y, minDist = 40) {
@@ -197,15 +199,6 @@ function isTouchDevice() {
 function animate() {
   ctx.clearRect(0, 0, canvas.value.width, canvas.value.height);
   const now = performance.now();
-
-  // // background circle
-  // const { centerX, centerY, radius } = getCircleParams();
-  // ctx.save();
-  // ctx.beginPath();
-  // ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
-  // ctx.fillStyle = "#fff0e2";
-  // ctx.fill();
-  // ctx.restore();
 
   // update + draw flowers
   flowers = flowers.filter(f => updateFlower(f, now));
