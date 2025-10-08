@@ -215,7 +215,7 @@ onMounted(() => {
   window.addEventListener('resize', resizeCanvas);
   window.addEventListener('mousemove', onMouseMove);
   if (isTouchDevice()) {
-    touchSpawnInterval = setInterval(spawnRandomFlower, 10);
+    touchSpawnInterval = setInterval(spawnRandomFlower, 50);
   }
   animate();
 });
