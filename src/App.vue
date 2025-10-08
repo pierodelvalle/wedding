@@ -6,6 +6,7 @@ import ConcordiaMap from './components/ConcordiaMap.vue'
 import ContactSection from './components/ContactSection.vue'
 import SaveToCalendar from './components/SaveToCalendar.vue'
 import DraggableImage from './components/DraggableImage.vue'
+import EventButton from './components/EventButton.vue'
 
 import concordiaImage from './assets/img/concordia.jpeg'
 import concordiaImage2 from './assets/img/concordia.webp'
@@ -63,9 +64,9 @@ onMounted(() => {
             <p>429 Ottawa St S</p>
             <p>Kitchener, Ontario</p>
           </div>
-          <a 
-            href="https://maps.app.goo.gl/QLGRpkwHUYJ8BUKv8"
-            class="inline-block mt-4 rounded bg-raspberry hover:bg-seashell text-white py-2 px-5">{{ $t('details.saveToMaps') }}</a>
+          <EventButton isLink href="https://maps.app.goo.gl/QLGRpkwHUYJ8BUKv8" target="_blank">
+            {{ $t('details.saveToMaps') }}
+          </EventButton>
         </div>
         <div class="md:flex-1 lg:flex-none">
           <h2 class="animate-boil text-raspberry font-kansas font-bold text-5xl md:text-7xl md:-ml-7 leading-none">

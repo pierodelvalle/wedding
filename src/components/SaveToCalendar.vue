@@ -1,4 +1,5 @@
 <script setup>
+import EventButton from "./EventButton.vue"
 const downloadICS = () => {
   const icsContent = `BEGIN:VCALENDAR
 VERSION:2.0
@@ -20,9 +21,7 @@ END:VCALENDAR`;
 </script>
 
 <template>
-  <button 
-    class="inline-block mt-4 rounded bg-raspberry text-white hover:bg-seashell cursor-pointer py-2 px-5"
-    @click="downloadICS">
+  <EventButton @click="downloadICS">
     {{ $t('details.addToCalendar') }}
-  </button>
+  </EventButton>
 </template>
