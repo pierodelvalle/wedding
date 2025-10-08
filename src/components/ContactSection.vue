@@ -50,24 +50,34 @@
           </div>
           <fieldset class="text-center">
             <legend class="text-slate font-medium">{{ $t(`form.fields.attending`) }}</legend>
-            <label for="attending_yes">
-              <input 
-                v-model="attending"
-                type="radio"
-                id="attending_yes"
-                value="yes"
-                name="attending"/>
-              {{ $t(`form.attending.yes`) }}
-            </label>
-            <label for="attending_no">
-              <input 
-                v-model="attending"
-                type="radio"
-                id="attending_no"
-                value="no"
-                name="attending"/>
-              {{ $t(`form.attending.no`) }}
-            </label>
+            <div class="flex gap-1 mt-2">
+              <label
+                for="attending_yes"
+                class="h-12 flex items-center justify-center w-full cursor-pointer"
+                :class="attending === 'yes' ? 'border border-raspberry bg-rose': 'hover:bg-rose'">
+                <input 
+                  v-model="attending"
+                  type="radio"
+                  id="attending_yes"
+                  value="yes"
+                  class="h-0 w-0"
+                  name="attending"/>
+                {{ $t(`form.attending.yes`) }}
+              </label>
+              <label
+                for="attending_no"
+                class="h-12 flex items-center justify-center w-full cursor-pointer"
+                :class="attending === 'no' ? 'border border-raspberry bg-rose': 'hover:bg-rose'">
+                <input 
+                  v-model="attending"
+                  type="radio"
+                  id="attending_no"
+                  value="no"
+                  class="h-0 w-0"
+                  name="attending"/>
+                {{ $t(`form.attending.no`) }}
+              </label>
+            </div>
           </fieldset>
           <Transition>  
             <template v-if="attending === 'yes'">
