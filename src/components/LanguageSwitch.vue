@@ -4,10 +4,10 @@
     <select id="lang-select" name="lang-select" class="p-1" v-model="$i18n.locale">
       <option v-for="(lang, i) in langs" :key="`Lang${i}`" :value="lang.value">
         <template v-if="lang.value === 'es'">
-          🇪🇸
+          🇵🇪
         </template>
         <template v-else>
-          🇺🇸
+          🇨🇦
         </template>
         {{ lang.label }}
       </option>
