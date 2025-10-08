@@ -9,9 +9,9 @@ import { Loader } from '@googlemaps/js-api-loader'
 const mapContainer = ref(null)
 
 const colors = {
-  cream: '#FFF6ED',
-  melon: '#dc8f83',
-  raspberry: '#d36097',
+  background: '#FFF6ED',
+  medium: '#f4afc0',
+  accent: '#dc8f83',
 }
 
 // Custom map style matching your wedding colors
@@ -20,21 +20,21 @@ const weddingMapStyle = [
     "featureType": "all",
     "elementType": "geometry",
     "stylers": [
-      { "color": colors.cream }
+      { "color": colors.background }
     ]
   },
   {
     "featureType": "all",
     "elementType": "geometry.fill",
     "stylers": [
-      { "color": colors.cream }
+      { "color": colors.background }
     ]
   },
   {
     "featureType": "water",
     "elementType": "geometry",
     "stylers": [
-      { "color": colors.melon },
+      { "color": colors.medium },
       { "lightness": 20 }
     ]
   },
@@ -42,14 +42,14 @@ const weddingMapStyle = [
     "featureType": "landscape",
     "elementType": "geometry",
     "stylers": [
-      { "color": colors.cream } // Landscape
+      { "color": colors.background } // Landscape
     ]
   },
   {
     "featureType": "road",
     "elementType": "geometry",
     "stylers": [
-      { "color": colors.melon },
+      { "color": colors.medium },
       { "lightness": 40 }
     ]
   },
@@ -57,7 +57,7 @@ const weddingMapStyle = [
     "featureType": "road.highway",
     "elementType": "geometry",
     "stylers": [
-      { "color": colors.raspberry },
+      { "color": colors.accent },
       { "lightness": 10 }
     ]
   },
@@ -65,7 +65,7 @@ const weddingMapStyle = [
     "featureType": "road.arterial",
     "elementType": "geometry",
     "stylers": [
-      { "color": colors.raspberry },
+      { "color": colors.accent },
       { "lightness": 50 }
     ]
   },
@@ -73,7 +73,7 @@ const weddingMapStyle = [
     "featureType": "road.local",
     "elementType": "geometry",
     "stylers": [
-      { "color": colors.melon },
+      { "color": colors.medium },
       { "lightness": 60 }
     ]
   },
@@ -81,7 +81,7 @@ const weddingMapStyle = [
     "featureType": "poi",
     "elementType": "geometry",
     "stylers": [
-      { "color": colors.melon },
+      { "color": colors.medium },
       { "lightness": 60 }
     ]
   },
@@ -97,7 +97,7 @@ const weddingMapStyle = [
     "featureType": "transit",
     "elementType": "geometry",
     "stylers": [
-      { "color": colors.raspberry },
+      { "color": colors.accent },
       { "lightness": 40 }
     ]
   },
@@ -121,7 +121,7 @@ const weddingMapStyle = [
     "featureType": "poi.medical",
     "elementType": "geometry", 
     "stylers": [
-      { "color": colors.melon },
+      { "color": colors.medium },
       { "lightness": 50 }
     ]
   },
