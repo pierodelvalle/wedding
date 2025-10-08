@@ -1,9 +1,9 @@
 <template>
   <div class="relative w-full h-full">
-    <div class="absolute w-full h-full text-center z-20 flex flex-col items-center justify-center" style="pointer-events: none;">
-      <div class="max-w-xl px-4 mb-12">
-        <img class="m-auto object-cover w-full" :src="couple" alt=""/>
-        <img class="m-auto object-cover w-full animate-boil" :src="lettering" alt=""/>
+    <div class="absolute w-full h-full text-center z-20 flex flex-col items-center justify-center pb-12" style="pointer-events: none;">
+      <div class="max-w-xl px-4 h-full flex flex-col justify-center">
+        <img class="object-contain max-h-[65%] w-full" :src="couple" alt=""/>
+        <img class="object-contain max-h-[35%] w-full animate-boil" :src="lettering" alt=""/>
         <div class="hidden justify-center gap-2">
           <a 
             href="#event" 
@@ -219,4 +219,3 @@ onUnmounted(() => {
   if (touchSpawnInterval) clearInterval(touchSpawnInterval);
 });
 </script>
-
