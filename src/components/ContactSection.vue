@@ -36,7 +36,7 @@
           <div class="flex gap-4 my-4">
             <label for="first_name" class="w-full">
               <span 
-                class="text-slate font-medium block absolute transition-all"
+                class="font-medium block absolute transition-all -z-10"
                 :class="firstName || firstNameIsFocused ? '-mt-6' : 'mt-2 ml-3'">
                 {{ $t(`form.fields.firstName`) }}
               </span>
@@ -49,7 +49,7 @@
             </label>
             <label for="last_name" class="w-full">
               <span 
-                class="text-slate font-medium block absolute transition-all"
+                class="font-medium block absolute transition-all -z-10"
                 :class="lastName || lastNameIsFocused ? '-mt-6' : 'mt-2 ml-3'">
                 {{ $t(`form.fields.lastName`) }}
               </span>
@@ -64,7 +64,7 @@
           <div>
             <label for="email" class="w-full">
               <span 
-                class="text-slate font-medium block absolute transition-all"
+                class="font-medium block absolute transition-all -z-10"
                 :class="email || emailIsFocused ? '-mt-6' : 'mt-2 ml-3'">
                 {{ $t(`form.fields.email`) }}
               </span>
@@ -77,7 +77,7 @@
             </label>
           </div>
           <fieldset class="text-center">
-            <legend class="text-slate font-medium">{{ $t(`form.fields.attending`) }}</legend>
+            <legend class="font-medium">{{ $t(`form.fields.attending`) }}</legend>
             <div class="flex gap-1 mt-2">
               <label
                 for="attending_yes"
@@ -120,8 +120,10 @@
                     <input 
                       v-model="mealSelection" 
                       type="radio"
+                      required
                       :id="`meal_${meal}`"
-                      :value="meal"/>
+                      :value="meal"
+                      name="mealSelection"/>
                     {{ $t(`form.meal.${meal}`) }}
                   </label>
                 </template>
