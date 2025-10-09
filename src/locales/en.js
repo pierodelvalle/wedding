@@ -17,7 +17,6 @@ export default {
     heading: "RSVP, please!",
   },
   registry: {
-    heading: "Registry",
     button: "See Registry List",
   },
   form: {

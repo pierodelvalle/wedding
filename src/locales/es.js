@@ -14,8 +14,7 @@ export default {
     addToCalendar: 'Añadir al Calendario',
   },
   registry: {
-    heading: "Lista de bodas",
-    button: "Ver Lista",
+    button: "Ver Lista de Bodas",
   },
   rsvp: {
     heading: "¡Confírmanos tu asistencia!",

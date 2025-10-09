@@ -5,6 +5,7 @@
       gap-y-12 md:gap-0
       pt-24 pb-36 md:pb-48 
       px-6 md:px-0 xl:px-12
+      max-w-[1600px] m-auto
       relative z-10">
       <div class="grid items-end relative">
         <img :src="sketchbook" class="absolute -bottom-24 md:-bottom-32 right-0 md:min-w-48 w-72" alt=""/>
