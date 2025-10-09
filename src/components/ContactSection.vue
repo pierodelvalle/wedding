@@ -32,20 +32,47 @@
           <p>Call us at 548 994 3848. Not on wedding day tho.</p>
         </div>
         <form class="mt-4 flex flex-col gap-4" @submit.prevent="submit">
-          <div class="flex gap-4">
+          <div class="flex gap-4 my-4">
             <label for="first_name" class="w-full">
-              <span class="text-slate font-medium">{{ $t(`form.fields.firstName`) }}</span>
-              <InputElement v-model="firstName" type="text" required/>
+              <span 
+                class="text-slate font-medium block absolute transition-all"
+                :class="firstName || firstNameIsFocused ? '-mt-6' : 'mt-2 ml-3'">
+                {{ $t(`form.fields.firstName`) }}
+              </span>
+              <InputElement
+                v-model="firstName"
+                type="text"
+                required
+                @focus="firstNameIsFocused = true"
+                @blur="firstNameIsFocused = false" />
             </label>
             <label for="last_name" class="w-full">
-              <span class="text-slate font-medium">{{ $t(`form.fields.lastName`) }}</span>
-              <InputElement v-model="lastName" type="text" required/>
+              <span 
+                class="text-slate font-medium block absolute transition-all"
+                :class="lastName || lastNameIsFocused ? '-mt-6' : 'mt-2 ml-3'">
+                {{ $t(`form.fields.lastName`) }}
+              </span>
+              <InputElement
+                v-model="lastName"
+                type="text"
+                required
+                @focus="lastNameIsFocused = true"
+                @blur="lastNameIsFocused = false" />
             </label>
           </div>
           <div>
             <label for="email" class="w-full">
-              <span class="text-slate font-medium">{{ $t(`form.fields.email`) }}</span>
-              <InputElement v-model="email" type="text" required/>
+              <span 
+                class="text-slate font-medium block absolute transition-all"
+                :class="email || emailIsFocused ? '-mt-6' : 'mt-2 ml-3'">
+                {{ $t(`form.fields.email`) }}
+              </span>
+              <InputElement
+                v-model="email"
+                type="email"
+                required
+                @focus="emailIsFocused = true"
+                @blur="emailIsFocused = false" />
             </label>
           </div>
           <fieldset class="text-center">
@@ -175,6 +202,11 @@ const heading = computed(() => {
 const isLoading = ref(false);
 const responseMessage = ref('');
 const responseIsSuccess = ref(null);
+
+
+const firstNameIsFocused = ref(false);
+const lastNameIsFocused = ref(false);
+const emailIsFocused = ref(false);
 
 
 // Form Data
