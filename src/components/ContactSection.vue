@@ -164,8 +164,10 @@
           </Transition>
           <button 
             :disabled="isLoading"
-            class="px-6 py-4 bg-raspberry text-white w-full cursor-pointer disabled:bg-grey">
-            Submit
+            class="px-6 py-4 w-full transition-all"
+            :class="isLoading ? 'bg-seashell cursor-not-allowed' : 'bg-raspberry hover:bg-scarlet text-white cursor-pointer'">
+            <template v-if="isLoading">{{ $t(`form.button.waiting`) }}</template>
+            <template v-else>{{ $t(`form.button.ready`) }}</template>
           </button>
         </form>
         <p 

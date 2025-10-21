@@ -48,6 +48,10 @@ export default {
       'weiner-schnitzel': 'Weiner Schnitzel',
       'chicken-breast': 'Chicken Breast with White Wine and Mushroom Sauce',
       'ravioli': 'Butternut Squash Ravioli',
+    },
+    button: {
+      waiting: 'Loading...',
+      ready: 'Submit',
     }
   }
 }

@@ -48,6 +48,10 @@ export default {
       'weiner-schnitzel': 'Weiner Schnitzel',
       'chicken-breast': 'Pechuga de Pollo con Salsa de Champiñones y Vino Blanco',
       'ravioli': 'Ravioles de Calabaza Moscada',
+    },
+    button: {
+      waiting: 'Cargando...',
+      ready: 'Enviar',
     }
   }
 }
