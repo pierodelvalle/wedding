@@ -11,6 +11,10 @@ import EventButton from './components/EventButton.vue'
 import concordiaImage from './assets/img/concordia.jpeg'
 import concordiaImage2 from './assets/img/concordia.webp'
 
+import engagement1 from './assets/img/engagement-1.jpg'
+import engagement2 from './assets/img/engagement-2.jpg'
+import engagement3 from './assets/img/engagement-3.jpg'
+
 import { ref, onMounted } from 'vue'
 
 // Layout
@@ -88,13 +92,29 @@ onMounted(() => {
             :initialY="0"
             width="36rem" />
         </div>
-        <div data-aos="fade-up" data-aos-delay="200" class="relative z-20">
+        <div data-aos="fade-up" data-aos-delay="0" class="relative z-20">
           <DraggableImage 
-            :src="concordiaImage2" 
+            :src="engagement1" 
             alt="Concordia Club" 
             :initialX="photoPosition.second.x" 
             :initialY="photoPosition.second.y"
+            width="20rem" />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="100" class="relative">
+          <DraggableImage 
+            :src="engagement2" 
+            alt="Concordia Club" 
+            :initialX="0" 
+            :initialY="0"
             width="36rem" />
+        </div>
+        <div data-aos="fade-up" data-aos-delay="200" class="relative z-20">
+          <DraggableImage 
+            :src="engagement3" 
+            alt="Concordia Club" 
+            :initialX="0" 
+            :initialY="0"
+            width="20rem" />
         </div>
       </div>
     </div>

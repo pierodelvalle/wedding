@@ -1,10 +1,26 @@
 <template>
-  <div ref="mapContainer" class="w-full h-full min-h-[75vh]"></div>
+  <div class="w-full h-full grid grid-cols-[25%_1fr] bg-goldenrod">
+    <div class="relative">
+      <img 
+        :src="concordiaImage2" 
+        data-aos="fade-up"
+        class="
+          absolute z-20 top-1/2 translate-y-[-50%] left-12
+          select-none shadow-lg 
+          border-8 md:border-12 border-white 
+          -rotate-5
+          min-w-120"/>
+    </div>
+    <div>
+      <div ref="mapContainer" class="w-full h-full min-h-[75vh]"></div>
+    </div>
+  </div>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
 import { Loader } from '@googlemaps/js-api-loader'
+import concordiaImage2 from '@/assets/img/concordia.webp'
 
 const mapContainer = ref(null)
 
