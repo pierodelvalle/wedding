@@ -194,6 +194,7 @@
 import InputElement from './InputElement.vue'
 import { ref, computed, watch, useTemplateRef, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
+import confetti from 'canvas-confetti'
 import cake from '@/assets/cake.png'
 import coffee from '@/assets/coffee.png'
 import sketchbook from '@/assets/sketchbook.png'
@@ -284,6 +285,29 @@ async function submit() {
     // Set localized message
     responseIsSuccess.value = true;
     responseMessage.value = t('form.message.success');
+
+    // Fire confetti
+    confetti({
+      particleCount: 100,
+      spread: 70,
+      origin: { y: 0.6 },
+      colors: ['#FF9494', '#FFB4B4', '#B1B2FF', '#AAC4FF']
+    });
+
+    setTimeout(() => {
+      confetti({
+        particleCount: 50,
+        angle: 60,
+        spread: 55,
+        origin: { x: 0 }
+      });
+      confetti({
+        particleCount: 50,
+        angle: 120,
+        spread: 55,
+        origin: { x: 1 }
+      });
+    }, 250);
 
     // Reset fields
     firstName.value = "";
