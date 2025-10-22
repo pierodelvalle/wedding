@@ -32,7 +32,7 @@
           </h2>
           <p>Call us at 548 994 3848. Not on wedding day tho.</p>
         </div>
-        <form class="mt-4 flex flex-col gap-4" @submit.prevent="submit">
+        <form v-if="!responseIsSuccess" class="mt-4 flex flex-col gap-4" @submit.prevent="submit">
           <div class="flex gap-4 my-4">
             <label for="first_name" class="w-full">
               <span 
@@ -169,13 +169,16 @@
             <template v-if="isLoading">{{ $t(`form.button.waiting`) }}</template>
             <template v-else>{{ $t(`form.button.ready`) }}</template>
           </button>
+          <p 
+            v-if="responseMessage"
+            class="mt-4 p-4 border rounded"
+            :class="responseIsSuccess ? 'border-green-400  bg-green-100 text-green-600' : 'border-red-300  bg-red-100 text-red-500'">
+            {{ responseMessage }}
+          </p>
         </form>
-        <p 
-          v-if="responseMessage"
-          class="mt-4 p-4 border rounded"
-          :class="responseIsSuccess ? 'border-green-400  bg-green-100 text-green-600' : 'border-red-300  bg-red-100 text-red-500'">
-          {{ responseMessage }}
-        </p>
+        <div v-else>
+          {{ $t(`form.success`) }}
+        </div>
       </div>
       <div class="grid items-end justify-end relative">
         <img :src="cake" class="relative xl:static -right-12 md:min-w-48 w-72" alt=""/>

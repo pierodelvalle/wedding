@@ -58,6 +58,7 @@ export default {
     button: {
       waiting: 'Loading...',
       ready: 'Submit',
-    }
+    },
+    success: 'Your assistance is saved!',
   }
 }

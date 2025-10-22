@@ -58,6 +58,7 @@ export default {
     button: {
       waiting: 'Cargando...',
       ready: 'Enviar',
-    }
+    },
+    success: "¡Hemos guardado tu asistencia!"
   }
 }
