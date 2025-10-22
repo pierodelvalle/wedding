@@ -57,7 +57,7 @@ onMounted(() => {
       <div class="flex flex-col md:flex-row gap-16 lg:flex-col justify-center">
         <div class="md:flex-1 lg:flex-none text-center lg:text-left">
           <h2 class="animate-boil text-raspberry font-kansas italic font-bold text-5xl md:text-6xl lg:text-7xl md:-ml-7 leading-none">
-            {{ $t('details.whereHeading') }}
+            {{ $t('details.where.title') }}
           </h2>
           <div class="text-lg md:text-xl font-light">
             <p>Concordia Club</p>
@@ -70,11 +70,11 @@ onMounted(() => {
         </div>
         <div class="md:flex-1 lg:flex-none text-center lg:text-left">
           <h2 class="animate-boil text-raspberry font-kansas italic font-bold text-5xl md:text-6xl lg:text-7xl md:-ml-7 leading-none">
-            {{ $t('details.whenHeading') }}
+            {{ $t('details.when.title') }}
           </h2>
           <div class="text-lg md:text-xl font-light">
-            <p>Saturday April 18th, 2026</p>
-            <p>3:00 PM</p>
+            <p>{{ $t('details.when.date') }}</p>
+            <p>{{ $t('details.when.time') }}</p>
           </div>
           <SaveToCalendar />
         </div>

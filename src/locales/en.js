@@ -8,8 +8,14 @@ export default {
     rsvpButton: 'RSVP',
   },
   details: {
-    whereHeading: 'Where',
-    whenHeading: 'When',
+    where: {
+      title: 'Where'
+    },
+    when: {
+      title: 'When',
+      date: 'Saturday, April 18th, 2026',
+      time: 'Ceremony starts at 4:00 P.M.',
+    },
     saveToMaps: 'See in Google Maps',
     addToCalendar: 'Add to Calendar',
   },

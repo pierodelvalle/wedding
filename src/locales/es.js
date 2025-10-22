@@ -8,10 +8,16 @@ export default {
     rsvpButton: 'RSVP',
   },
   details: {
-    whereHeading: 'Dónde',
-    whenHeading: 'Cuándo',
     saveToMaps: 'Ver en Google Maps',
     addToCalendar: 'Añadir al Calendario',
+    where: {
+      title: 'Dónde'
+    },
+    when: {
+      title: 'Cuándo',
+      date: 'Sábado 18 de Abril, 2026',
+      time: 'La ceremonia empieza at 4:00 P.M.',
+    },
   },
   registry: {
     button: "Ver Lista de Bodas",
