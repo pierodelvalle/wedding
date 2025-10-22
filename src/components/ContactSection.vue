@@ -88,7 +88,7 @@
                   type="radio"
                   id="attending_yes"
                   value="yes"
-                  class="h-0 w-0"
+                  class="h-0 w-0 focus:outline-none"
                   name="attending" required/>
                 {{ $t(`form.attending.yes`) }}
               </label>
@@ -101,7 +101,7 @@
                   type="radio"
                   id="attending_no"
                   value="no"
-                  class="h-0 w-0"
+                  class="h-0 w-0 focus:outline-none"
                   name="attending"/>
                 {{ $t(`form.attending.no`) }}
               </label>
