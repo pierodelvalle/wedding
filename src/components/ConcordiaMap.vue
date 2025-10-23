@@ -1,18 +1,19 @@
 <template>
-  <div class="w-full h-full grid grid-cols-[25%_1fr] bg-goldenrod">
-    <div class="relative">
-      <img 
-        :src="concordiaImage2" 
-        data-aos="fade-up"
-        class="
-          absolute z-20 top-1/2 translate-y-[-50%] left-12
-          select-none shadow-lg 
-          border-8 md:border-12 border-white 
-          -rotate-5
-          min-w-120"/>
+  <div class="w-full h-full md:grid grid-cols-[25%_1fr] bg-goldenrod">
+    <div class="relative min-h-80">
+      <div class="absolute z-20 top-1/2 translate-y-[-50%] left-12">
+        <p class="font-kansas italic font-bold text-3xl z-10 relative text-st">Concordia Club in Kitchener!</p>
+        <img 
+          :src="concordiaImage2" 
+          class="
+            select-none shadow-lg 
+            border-8 border-white 
+            -rotate-5
+            min-w-100 w-100 xl:min-w-120"/>
+      </div>
     </div>
-    <div>
-      <div ref="mapContainer" class="w-full h-full min-h-[75vh]"></div>
+    <div class="p-8 md:p-16">
+      <div ref="mapContainer" class="w-full h-full min-h-[75vh] rounded-xl"></div>
     </div>
   </div>
 </template>

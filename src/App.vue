@@ -60,7 +60,7 @@ onMounted(() => {
 
   <HeroSection />
 
-  <main class="bg-seashell text-scarlet py-20 relative">
+  <main class="bg-seashell text-scarlet pt-10 pb-20 relative">
     <div class="flex gap-24 flex-col lg:flex-row" :class="[container]">
       <div class="flex flex-col md:flex-row gap-16 lg:flex-col justify-center">
         <div class="md:flex-1 lg:flex-none text-center lg:text-left">
@@ -116,7 +116,7 @@ onMounted(() => {
   <ScheduleSection />
   <ConcordiaMap />
   <a
-    class="bg-scarlet hover:bg-maroon transition-all text-white text-center block p-12 font-kansas font-italic font-bold text-3xl"
+    class="bg-scarlet hover:bg-maroon transition-all text-white text-center block p-12 font-kansas italic font-bold text-3xl"
     href="https://www.myregistry.com/giftlist/nikkiandpiero"
     target="_blank">
     {{ $t('registry.button') }}
