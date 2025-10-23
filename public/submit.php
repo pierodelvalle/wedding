@@ -42,6 +42,7 @@ try {
 
     echo json_encode([
         'status' => 'success',
+        'attending' => $data['attending'] == 'yes',
     ]);
 } catch (Exception $e) {
     http_response_code(500);

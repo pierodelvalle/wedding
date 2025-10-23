@@ -177,8 +177,10 @@
               {{ responseMessage }}
             </p>
           </form>
-          <div v-else>
-            {{ $t(`form.success`) }}
+          <div v-else class="p-12 text-center">
+            <p class="font-kansas font-medium text-2xl">{{ $t(`form.success`) }}</p>
+            <p v-if="hasConfirmedAttendance">{{ $t(`form.attendanceConfirmed`) }}</p>
+            <p v-else>{{ $t(`form.attendanceDeclined`) }}</p>
           </div>
         </Transition>
       </div>
@@ -258,8 +260,12 @@ watch(mealSelection, async (newValue, oldValue) => {
   }
 })
 
+// Keep track of saved response
+const hasConfirmedAttendance = ref(false);
+
 async function submit() {
   isLoading.value = true;
+  hasConfirmedAttendance.value = false;
 
   const formData = new FormData();
 
@@ -288,8 +294,10 @@ async function submit() {
     responseMessage.value = t('form.message.success');
 
     // Fire confetti if they said yes
-    if (attending.value === "yes") {
+    if (data.attending) {
       let colors = ['#FF9494', '#FFB4B4', '#B1B2FF', '#AAC4FF'];
+
+      hasConfirmedAttendance.value = true;
 
       confetti({
         particleCount: 100,

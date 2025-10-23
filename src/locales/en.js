@@ -59,6 +59,8 @@ export default {
       waiting: 'Loading...',
       ready: 'Submit',
     },
-    success: 'Your assistance is saved!',
+    success: 'Confirmation sent',
+    attendanceConfirmed: 'We are excited to see you!',
+    attendanceDeclined: 'Thank you for your response.',
   }
 }

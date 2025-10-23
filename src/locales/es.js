@@ -59,6 +59,8 @@ export default {
       waiting: 'Cargando...',
       ready: 'Enviar',
     },
-    success: "¡Hemos guardado tu asistencia!"
+    success: "Confirmación enviada",
+    attendanceConfirmed: "¡Nos vemos ahí!",
+    attendanceDeclined: "Gracias por tu respuesta",
   }
 }
