@@ -285,28 +285,34 @@ async function submit() {
     responseIsSuccess.value = true;
     responseMessage.value = t('form.message.success');
 
-    // Fire confetti
-    confetti({
-      particleCount: 100,
-      spread: 70,
-      origin: { y: 0.6 },
-      colors: ['#FF9494', '#FFB4B4', '#B1B2FF', '#AAC4FF']
-    });
+    // Fire confetti if they said yes
+    if (attending.value === "yes") {
+      let colors = ['#FF9494', '#FFB4B4', '#B1B2FF', '#AAC4FF'];
 
-    setTimeout(() => {
       confetti({
-        particleCount: 50,
-        angle: 60,
-        spread: 55,
-        origin: { x: 0 }
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors
       });
-      confetti({
-        particleCount: 50,
-        angle: 120,
-        spread: 55,
-        origin: { x: 1 }
-      });
-    }, 250);
+  
+      setTimeout(() => {
+        confetti({
+          particleCount: 50,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 },
+          colors
+        });
+        confetti({
+          particleCount: 50,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 },
+          colors
+        });
+      }, 250);
+    };
 
     // Reset fields
     firstName.value = "";
