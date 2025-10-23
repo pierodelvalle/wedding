@@ -21,6 +21,7 @@ export default {
   },
   rsvp: {
     heading: "RSVP, please!",
+    description: "Please <strong>confirm your attendance before February 27th, 2026.</strong> If you have any doubts, you can give us a call at 519-778-9521",
   },
   registry: {
     button: "See Registry List",

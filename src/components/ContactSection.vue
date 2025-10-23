@@ -30,8 +30,7 @@
               </div>
             </div>
           </h2>
-          <p>April 18th, 2026 at the Concordia Club!!</p>
-          <p>Call us at 548 994 3848. Not on wedding day tho.</p>
+          <p v-html="$t(`rsvp.description`)" />
         </div>
         <Transition>
           <form v-if="!responseIsSuccess" class="mt-4 flex flex-col gap-4" @submit.prevent="submit">
