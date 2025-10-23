@@ -7,9 +7,7 @@ import ContactSection from './components/ContactSection.vue'
 import SaveToCalendar from './components/SaveToCalendar.vue'
 import DraggableImage from './components/DraggableImage.vue'
 import EventButton from './components/EventButton.vue'
-
-import concordiaImage from './assets/img/concordia.jpeg'
-import concordiaImage2 from './assets/img/concordia.webp'
+import ScallopBorder from './components/ScallopBorder.vue'
 
 import engagement1 from './assets/img/engagement-1.jpg'
 import engagement2 from './assets/img/engagement-2.jpg'
@@ -62,7 +60,7 @@ onMounted(() => {
 
   <HeroSection />
 
-  <main class="bg-seashell text-scarlet">
+  <main class="bg-seashell text-scarlet py-20 relative">
     <div class="flex gap-24 flex-col lg:flex-row" :class="[container]">
       <div class="flex flex-col md:flex-row gap-16 lg:flex-col justify-center">
         <div class="md:flex-1 lg:flex-none text-center lg:text-left">
@@ -93,7 +91,6 @@ onMounted(() => {
         <div data-aos="fade-up" data-aos-delay="0" class="relative z-20">
           <DraggableImage 
             :src="engagement1" 
-            alt="Concordia Club" 
             :initialX="photoPosition.first.x" 
             :initialY="photoPosition.first.y"
             class="w-64 md:w-[20rem]" />
@@ -101,7 +98,6 @@ onMounted(() => {
         <div data-aos="fade-up" data-aos-delay="100" class="relative">
           <DraggableImage 
             :src="engagement2" 
-            alt="Concordia Club" 
             :initialX="photoPosition.second.x" 
             :initialY="photoPosition.second.y"
             class="w-96 md:w-[36rem]" />
@@ -109,13 +105,13 @@ onMounted(() => {
         <div data-aos="fade-up" data-aos-delay="200" class="relative z-20">
           <DraggableImage 
             :src="engagement3"
-            alt="Concordia Club" 
             :initialX="photoPosition.third.x" 
             :initialY="photoPosition.third.y"
             class="w-64 md:w-[20rem]" />
         </div>
       </div>
     </div>
+    <ScallopBorder class=" fill-goldenrod absolute bottom-0 z-10" />
   </main>
   <ScheduleSection />
   <ConcordiaMap />
