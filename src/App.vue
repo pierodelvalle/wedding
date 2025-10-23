@@ -87,7 +87,7 @@ onMounted(() => {
           <SaveToCalendar />
         </div>
       </div>
-      <div class="flex-1 relative min-h-[60svh]">
+      <div class="flex-1 relative min-h-[60svh] md:min-h-[75vh]">
         <div data-aos="fade-up" data-aos-delay="0" class="relative z-20">
           <DraggableImage 
             :src="engagement1" 
