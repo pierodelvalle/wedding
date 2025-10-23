@@ -178,9 +178,11 @@
             </p>
           </form>
           <div v-else class="p-12 text-center">
-            <p class="font-kansas font-medium text-2xl">{{ $t(`form.success`) }}</p>
-            <p v-if="hasConfirmedAttendance">{{ $t(`form.attendanceConfirmed`) }}</p>
-            <p v-else>{{ $t(`form.attendanceDeclined`) }}</p>
+            <p class="font-kansas italic font-bold text-4xl">{{ $t(`form.success`) }}</p>
+            <p class="text-lg">
+              <template v-if="hasConfirmedAttendance">{{ $t(`form.attendanceConfirmed`) }}</template>
+              <template v-else>{{ $t(`form.attendanceDeclined`) }}</template>
+            </p>
           </div>
         </Transition>
       </div>
@@ -291,7 +293,6 @@ async function submit() {
   if (data.status === "success") {
     // Set localized message
     responseIsSuccess.value = true;
-    responseMessage.value = t('form.message.success');
 
     // Fire confetti if they said yes
     if (data.attending) {
