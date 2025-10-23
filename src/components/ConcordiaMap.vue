@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full h-full grid md:grid-cols-[25%_1fr] gap-8 px-4 py-8 md:p-16 bg-goldenrod">
+  <div class="w-full h-full grid md:grid-cols-[25%_1fr] md:gap-8 px-4 py-8 md:p-16 bg-goldenrod">
     <div class="
       -mt-12 md:mt-0
       relative min-h-80 order-last md:order-[initial]
