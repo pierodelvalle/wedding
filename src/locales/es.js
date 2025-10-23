@@ -25,6 +25,10 @@ export default {
   rsvp: {
     heading: "¡Confírmanos tu asistencia!",
   },
+  venue: {
+    heading: "¡Nos vemos en el Concordia Club!",
+    description: "Recomendamos alquilar hospedaje en Kitchener, Ontario.",
+  },
   form: {
     message: {
       success: "!Se han enviado tus datos!",

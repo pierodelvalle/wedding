@@ -25,6 +25,10 @@ export default {
   registry: {
     button: "See Registry List",
   },
+  venue: {
+    heading: "See you at Concordia Club in Kitchener!",
+    description: "Lots of parking and transportation options available.",
+  },
   form: {
     message: {
       success: "Your information has been sent!",
