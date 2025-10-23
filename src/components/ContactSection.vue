@@ -12,7 +12,7 @@
         <img :src="coffee" class="relative xl:static -left-12 md:min-w-48 w-72" alt=""/>
       </div>
       <div class="order-first col-span-full md:col-auto md:order-[unset]">
-        <div class="text-center">
+        <div class="text-center mb-8">
           <h2 class="animate-boil font-kansas italic font-bold text-5xl lg:text-6xl mb-4 leading-none text-raspberry">
             <div class="flex gap-x-4 justify-center flex-wrap">
               <div 
