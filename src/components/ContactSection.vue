@@ -32,153 +32,155 @@
           </h2>
           <p>Call us at 548 994 3848. Not on wedding day tho.</p>
         </div>
-        <form v-if="!responseIsSuccess" class="mt-4 flex flex-col gap-4" @submit.prevent="submit">
-          <div class="flex gap-4 my-4">
-            <label for="first_name" class="w-full">
-              <span 
-                class="font-medium block absolute transition-all -z-10"
-                :class="firstName || firstNameIsFocused ? '-mt-6' : 'mt-2 ml-3'">
-                {{ $t(`form.fields.firstName`) }}
-              </span>
-              <InputElement
-                v-model="firstName"
-                type="text"
-                required
-                @focus="firstNameIsFocused = true"
-                @blur="firstNameIsFocused = false" />
-            </label>
-            <label for="last_name" class="w-full">
-              <span 
-                class="font-medium block absolute transition-all -z-10"
-                :class="lastName || lastNameIsFocused ? '-mt-6' : 'mt-2 ml-3'">
-                {{ $t(`form.fields.lastName`) }}
-              </span>
-              <InputElement
-                v-model="lastName"
-                type="text"
-                required
-                @focus="lastNameIsFocused = true"
-                @blur="lastNameIsFocused = false" />
-            </label>
-          </div>
-          <div>
-            <label for="email" class="w-full">
-              <span 
-                class="font-medium block absolute transition-all -z-10"
-                :class="email || emailIsFocused ? '-mt-6' : 'mt-2 ml-3'">
-                {{ $t(`form.fields.email`) }}
-              </span>
-              <InputElement
-                v-model="email"
-                type="email"
-                required
-                @focus="emailIsFocused = true"
-                @blur="emailIsFocused = false" />
-            </label>
-          </div>
-          <fieldset class="text-center">
-            <legend class="font-medium">{{ $t(`form.fields.attending`) }}</legend>
-            <div class="flex gap-1 mt-2">
-              <label
-                for="attending_yes"
-                class="h-12 flex items-center justify-center w-full cursor-pointer border"
-                :class="attending === 'yes' ? 'border-raspberry bg-rose': 'border-seashell hover:bg-rose hover:border-raspberry'">
-                <input 
-                  v-model="attending"
-                  type="radio"
-                  id="attending_yes"
-                  value="yes"
-                  class="h-0 w-0 focus:outline-none"
-                  name="attending" required/>
-                {{ $t(`form.attending.yes`) }}
+        <Transition>
+          <form v-if="!responseIsSuccess" class="mt-4 flex flex-col gap-4" @submit.prevent="submit">
+            <div class="flex gap-4 my-4">
+              <label for="first_name" class="w-full">
+                <span 
+                  class="font-medium block absolute transition-all -z-10"
+                  :class="firstName || firstNameIsFocused ? '-mt-6' : 'mt-2 ml-3'">
+                  {{ $t(`form.fields.firstName`) }}
+                </span>
+                <InputElement
+                  v-model="firstName"
+                  type="text"
+                  required
+                  @focus="firstNameIsFocused = true"
+                  @blur="firstNameIsFocused = false" />
               </label>
-              <label
-                for="attending_no"
-                class="h-12 flex items-center justify-center w-full cursor-pointer border"
-                :class="attending === 'no' ? 'border-raspberry bg-rose': 'border-seashell hover:bg-rose hover:border-raspberry'">
-                <input 
-                  v-model="attending"
-                  type="radio"
-                  id="attending_no"
-                  value="no"
-                  class="h-0 w-0 focus:outline-none"
-                  name="attending"/>
-                {{ $t(`form.attending.no`) }}
+              <label for="last_name" class="w-full">
+                <span 
+                  class="font-medium block absolute transition-all -z-10"
+                  :class="lastName || lastNameIsFocused ? '-mt-6' : 'mt-2 ml-3'">
+                  {{ $t(`form.fields.lastName`) }}
+                </span>
+                <InputElement
+                  v-model="lastName"
+                  type="text"
+                  required
+                  @focus="lastNameIsFocused = true"
+                  @blur="lastNameIsFocused = false" />
               </label>
             </div>
-          </fieldset>
-          <Transition>  
-            <template v-if="attending === 'yes'">
-              <fieldset ref="meal-section">
-                <legend class="text-slate font-medium mb-2">
-                  {{ $t(`form.fields.meal`) }}
-                </legend>
-                <template
-                  v-for="meal in mealOptions"
-                  :key="meal">
-                  <label :for="`meal_${meal}`" class="block mb-2">
-                    <input 
-                      v-model="mealSelection" 
-                      type="radio"
-                      required
-                      :id="`meal_${meal}`"
-                      :value="meal"
-                      name="mealSelection"/>
-                    {{ $t(`form.meal.${meal}`) }}
-                  </label>
-                </template>
-              </fieldset>
-            </template>
-          </Transition>
-          <Transition>
-            <template v-if="mealSelection && attending === 'yes'">
-              <fieldset ref="restriction-section">
-                <legend class="text-slate font-medium mb-2">
-                  {{ $t(`form.fields.restrictions`) }}
-                </legend>
-                <div
-                    v-for="restrictions in restrictionsOptions"
-                    class="flex gap-2 mb-2"
-                    :key="restrictions">
-                    <label
-                      :for="`restrictions_${restrictions}`"
-                      class="block">
+            <div>
+              <label for="email" class="w-full">
+                <span 
+                  class="font-medium block absolute transition-all -z-10"
+                  :class="email || emailIsFocused ? '-mt-6' : 'mt-2 ml-3'">
+                  {{ $t(`form.fields.email`) }}
+                </span>
+                <InputElement
+                  v-model="email"
+                  type="email"
+                  required
+                  @focus="emailIsFocused = true"
+                  @blur="emailIsFocused = false" />
+              </label>
+            </div>
+            <fieldset class="text-center">
+              <legend class="font-medium">{{ $t(`form.fields.attending`) }}</legend>
+              <div class="flex gap-1 mt-2">
+                <label
+                  for="attending_yes"
+                  class="h-12 flex items-center justify-center w-full cursor-pointer border"
+                  :class="attending === 'yes' ? 'border-raspberry bg-rose': 'border-seashell hover:bg-rose hover:border-raspberry'">
+                  <input 
+                    v-model="attending"
+                    type="radio"
+                    id="attending_yes"
+                    value="yes"
+                    class="h-0 w-0 focus:outline-none"
+                    name="attending" required/>
+                  {{ $t(`form.attending.yes`) }}
+                </label>
+                <label
+                  for="attending_no"
+                  class="h-12 flex items-center justify-center w-full cursor-pointer border"
+                  :class="attending === 'no' ? 'border-raspberry bg-rose': 'border-seashell hover:bg-rose hover:border-raspberry'">
+                  <input 
+                    v-model="attending"
+                    type="radio"
+                    id="attending_no"
+                    value="no"
+                    class="h-0 w-0 focus:outline-none"
+                    name="attending"/>
+                  {{ $t(`form.attending.no`) }}
+                </label>
+              </div>
+            </fieldset>
+            <Transition>  
+              <template v-if="attending === 'yes'">
+                <fieldset ref="meal-section">
+                  <legend class="text-slate font-medium mb-2">
+                    {{ $t(`form.fields.meal`) }}
+                  </legend>
+                  <template
+                    v-for="meal in mealOptions"
+                    :key="meal">
+                    <label :for="`meal_${meal}`" class="block mb-2">
                       <input 
-                        v-model="restrictionSelection" 
-                        type="checkbox" 
-                        :id="`restrictions_${restrictions}`" 
-                        :value="restrictions"/>
-                      {{ $t(`form.restrictions.${restrictions}`) }}
+                        v-model="mealSelection" 
+                        type="radio"
+                        required
+                        :id="`meal_${meal}`"
+                        :value="meal"
+                        name="mealSelection"/>
+                      {{ $t(`form.meal.${meal}`) }}
                     </label>
-                    <div 
-                      v-if="restrictions === 'others' && restrictionSelection.includes('others')">
-                      <input 
-                        v-model="restrictionOtherField"
-                        class="bg-white border-melon border" 
-                        type="text"
-                        placeholder=""/>
-                    </div>
-                </div>
-              </fieldset>
-            </template>
-          </Transition>
-          <button 
-            :disabled="isLoading"
-            class="px-6 py-4 w-full transition-all"
-            :class="isLoading ? 'bg-seashell cursor-not-allowed' : 'bg-raspberry hover:bg-scarlet text-white cursor-pointer'">
-            <template v-if="isLoading">{{ $t(`form.button.waiting`) }}</template>
-            <template v-else>{{ $t(`form.button.ready`) }}</template>
-          </button>
-          <p 
-            v-if="responseMessage"
-            class="mt-4 p-4 border rounded"
-            :class="responseIsSuccess ? 'border-green-400  bg-green-100 text-green-600' : 'border-red-300  bg-red-100 text-red-500'">
-            {{ responseMessage }}
-          </p>
-        </form>
-        <div v-else>
-          {{ $t(`form.success`) }}
-        </div>
+                  </template>
+                </fieldset>
+              </template>
+            </Transition>
+            <Transition>
+              <template v-if="mealSelection && attending === 'yes'">
+                <fieldset ref="restriction-section">
+                  <legend class="text-slate font-medium mb-2">
+                    {{ $t(`form.fields.restrictions`) }}
+                  </legend>
+                  <div
+                      v-for="restrictions in restrictionsOptions"
+                      class="flex gap-2 mb-2"
+                      :key="restrictions">
+                      <label
+                        :for="`restrictions_${restrictions}`"
+                        class="block">
+                        <input 
+                          v-model="restrictionSelection" 
+                          type="checkbox" 
+                          :id="`restrictions_${restrictions}`" 
+                          :value="restrictions"/>
+                        {{ $t(`form.restrictions.${restrictions}`) }}
+                      </label>
+                      <div 
+                        v-if="restrictions === 'others' && restrictionSelection.includes('others')">
+                        <input 
+                          v-model="restrictionOtherField"
+                          class="bg-white border-melon border" 
+                          type="text"
+                          placeholder=""/>
+                      </div>
+                  </div>
+                </fieldset>
+              </template>
+            </Transition>
+            <button 
+              :disabled="isLoading"
+              class="px-6 py-4 w-full transition-all"
+              :class="isLoading ? 'bg-seashell cursor-not-allowed' : 'bg-raspberry hover:bg-scarlet text-white cursor-pointer'">
+              <template v-if="isLoading">{{ $t(`form.button.waiting`) }}</template>
+              <template v-else>{{ $t(`form.button.ready`) }}</template>
+            </button>
+            <p 
+              v-if="responseMessage"
+              class="mt-4 p-4 border rounded"
+              :class="responseIsSuccess ? 'border-green-400  bg-green-100 text-green-600' : 'border-red-300  bg-red-100 text-red-500'">
+              {{ responseMessage }}
+            </p>
+          </form>
+          <div v-else>
+            {{ $t(`form.success`) }}
+          </div>
+        </Transition>
       </div>
       <div class="grid items-end justify-end relative">
         <img :src="cake" class="relative xl:static -right-12 md:min-w-48 w-72" alt=""/>
