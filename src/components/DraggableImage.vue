@@ -28,10 +28,6 @@ const props = defineProps({
     type: Number,
     default: 0
   },
-  width: {
-    type: String,
-    default: '36rem'
-  }
 })
 
 const x = ref(props.initialX)
@@ -47,7 +43,6 @@ let momentumFrame = null
 const imageStyle = computed(() => ({
   left: x.value + 'px',
   top: y.value + 'px',
-  width: props.width,
   zIndex: 10,
   position: 'absolute',
   transform: `rotate(${rotation.value}deg)`

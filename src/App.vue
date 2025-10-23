@@ -22,11 +22,17 @@ const container = "max-w-6xl m-auto py-12 px-6 md:px-10";
 
 let photoPosition = {};
 if (window.innerWidth < 768) {
-  photoPosition.second = { x: 20, y: 200,};
+  photoPosition.first = { x: 100, y: 225 }
+  photoPosition.second = { x: 15, y: 0,};
+  photoPosition.third = { x: -65, y: -85 };
 } else if (window.innerWidth < 1024) {
-  photoPosition.second = { x: 175, y: 200,};
+  photoPosition.first = { x: -25, y: -50 };
+  photoPosition.second = { x: 100, y: 100,};
+  photoPosition.third = { x: 560, y: 175 };
 } else {
-  photoPosition.second = { x: 200, y: 200,};
+  photoPosition.first = { x: -30, y: -30 };
+  photoPosition.second = { x: 75, y: 75,};
+  photoPosition.third = { x: 550, y: 150 };
 }
 
 onMounted(() => {
@@ -84,37 +90,29 @@ onMounted(() => {
         </div>
       </div>
       <div class="flex-1 relative min-h-[75vh]">
-        <div data-aos="fade-up" class="relative z-10">
-          <DraggableImage
-            :src="concordiaImage"
-            alt="Concordia Club"
-            :initialX="0"
-            :initialY="0"
-            width="36rem" />
-        </div>
         <div data-aos="fade-up" data-aos-delay="0" class="relative z-20">
           <DraggableImage 
             :src="engagement1" 
             alt="Concordia Club" 
-            :initialX="photoPosition.second.x" 
-            :initialY="photoPosition.second.y"
-            width="20rem" />
+            :initialX="photoPosition.first.x" 
+            :initialY="photoPosition.first.y"
+            class="w-64 md:w-[20rem]" />
         </div>
         <div data-aos="fade-up" data-aos-delay="100" class="relative">
           <DraggableImage 
             :src="engagement2" 
             alt="Concordia Club" 
-            :initialX="0" 
-            :initialY="0"
-            width="36rem" />
+            :initialX="photoPosition.second.x" 
+            :initialY="photoPosition.second.y"
+            class="w-96 md:w-[36rem]" />
         </div>
         <div data-aos="fade-up" data-aos-delay="200" class="relative z-20">
           <DraggableImage 
-            :src="engagement3" 
+            :src="engagement3"
             alt="Concordia Club" 
-            :initialX="0" 
-            :initialY="0"
-            width="20rem" />
+            :initialX="photoPosition.third.x" 
+            :initialY="photoPosition.third.y"
+            class="w-64 md:w-[20rem]" />
         </div>
       </div>
     </div>
