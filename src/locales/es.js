@@ -24,7 +24,7 @@ export default {
   },
   rsvp: {
     heading: "¡Confírmanos tu asistencia!",
-    description: "Por favor, <strong>confirmar antes del 27 de Febrero de 2026.</strong> Si tienen alguna duda, contáctenos al +1-548-994-3848 por WhatsApp."
+    description: "Por favor, <strong>confirmar antes del 31 de Enero de 2026.</strong> Si tienen alguna duda, contáctenos al +1-548-994-3848 por WhatsApp."
   },
   venue: {
     heading: "¡Nos vemos en el Concordia Club!",
