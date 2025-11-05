@@ -111,7 +111,7 @@ onMounted(() => {
         </div>
       </div>
     </div>
-    <ScallopBorder class=" fill-goldenrod absolute bottom-0 z-10" />
+    <ScallopBorder class=" fill-goldenrod absolute bottom-0 z-10 -mb-1" />
   </main>
   <ScheduleSection />
   <ConcordiaMap />
